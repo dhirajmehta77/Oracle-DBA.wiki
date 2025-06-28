@@ -6,3 +6,5 @@
 ![image](https://github.com/user-attachments/assets/84bdf5e8-93d1-4d7f-bd7e-ed9c67e0bb94)
 # # class 4
 ![image](https://github.com/user-attachments/assets/f8d65c64-70e9-4ffb-a2a7-36b9528557d4)
+# # class 5
+![image](https://github.com/user-attachments/assets/8c5466df-60c5-4781-9c13-4764797b8f3c)
