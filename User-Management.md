@@ -534,3 +534,179 @@ GRANTEE      OWNER		  TABLE_NAME	       PRIVILEGE
 ------------ -------------------- -------------------- --------------------
 DHIRAJ	     HR 		  DEPARTMENTS	       INSERT
 DHIRAJ	     HR 		  DEPARTMENTS	       SELECT
+SQL> select name from v$tablespace
+  2  ;
+
+NAME
+------------------------------
+SYSAUX
+SYSTEM
+UNDOTBS1
+USERS
+TEMP
+MOON
+SUN
+DANAV
+
+8 rows selected.
+SQL> drop user mehta
+  2  ;
+
+User dropped.
+
+SQL> create user mehta identified by oracle default tablespace moon quota unlimited on moon;
+
+User created.
+SQL> col object_name for a20
+SQL> col object_type for a20
+SQL> col owner for a20
+
+SQL> select owner,object_name,object_type from dba_objects where owner like 'HR' and object_type like 'TABLE';
+
+OWNER		     OBJECT_NAME	  OBJECT_TYPE
+-------------------- -------------------- --------------------
+HR		     REGIONS		  TABLE
+HR		     COUNTRIES		  TABLE
+HR		     LOCATIONS		  TABLE
+HR		     DEPARTMENTS	  TABLE
+HR		     JOBS		  TABLE
+HR		     EMPLOYEES		  TABLE
+HR		     JOB_HISTORY	  TABLE
+
+SQL> select 'grant select,update on '||owner||'.'||object_name||' to mehta;' from dba_objects where owner like 'HR' and object_type like 'TABLE';
+
+'GRANTSELECT,UPDATEON'||OWNER||'.'||OBJECT_NAME||'TOMEHTA;'
+--------------------------------------------------------------------------------
+grant select,update on HR.REGIONS to mehta;
+grant select,update on HR.COUNTRIES to mehta;
+grant select,update on HR.LOCATIONS to mehta;
+grant select,update on HR.DEPARTMENTS to mehta;
+grant select,update on HR.JOBS to mehta;
+grant select,update on HR.EMPLOYEES to mehta;
+grant select,update on HR.JOB_HISTORY to mehta;
+
+7 rows selected.
+
+SQL> grant select,update on HR.REGIONS to mehta;
+
+Grant succeeded.
+
+SQL> grant create session to mehta;
+
+Grant succeeded.
+SQL> conn mehta/oracle
+Connected.
+SQL> select * from hr.regions;
+
+ REGION_ID REGION_NAME
+---------- -------------------------
+	 1 Europe
+	 2 Americas
+	 3 Asia
+	 4 Middle East and Africa
+
+SQL> select * from hr.job;
+select * from hr.job
+                 *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+SQL> grant select,update on HR.JOBS to mehta;
+grant select,update on HR.JOBS to mehta
+                          *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+SQL> conn / as sysdba
+Connected.
+SQL> grant select,update on HR.JOBS to mehta;
+
+Grant succeeded.
+SQL> conn mehta/oracle
+Connected.
+SQL> select 'grant select,update on '||owner||'.'||object_name||' to mehta;' from dba_objects where owner like 'HR' and object_type like 'TABLE';
+select 'grant select,update on '||owner||'.'||object_name||' to mehta;' from dba_objects where owner like 'HR' and object_type like 'TABLE'
+                                                                             *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+SQL> conn / as sysdba
+Connected.
+SQL> select 'grant select,update on '||owner||'.'||object_name||' to mehta;' from dba_objects where owner like 'HR' and object_type like 'TABLE';
+select 'grant select,update on '||owner||'.'||object_name||' to mehta;' from dba_objects where owner like 'HR' and object_type like 'TABLE'
+'GRANTSELECT,UPDATEON'||OWNER||'.'||OBJECT_NAME||'TOMEHTA;'
+--------------------------------------------------------------------------------
+grant select,update on HR.REGIONS to mehta;
+grant select,update on HR.COUNTRIES to mehta;
+grant select,update on HR.LOCATIONS to mehta;
+grant select,update on HR.DEPARTMENTS to mehta;
+grant select,update on HR.JOBS to mehta;
+grant select,update on HR.EMPLOYEES to mehta;
+grant select,update on HR.JOB_HISTORY to mehta;
+
+7 rows selected.
+SQL> set heading off
+SQL> select 'grant select,update on '||owner||'.'||object_name||' to mehta;' from dba_objects where owner like 'HR' and object_type like 'TABLE';
+
+grant select,update on HR.REGIONS to mehta;
+grant select,update on HR.COUNTRIES to mehta;
+grant select,update on HR.LOCATIONS to mehta;
+grant select,update on HR.DEPARTMENTS to mehta;
+grant select,update on HR.JOBS to mehta;
+grant select,update on HR.EMPLOYEES to mehta;
+grant select,update on HR.JOB_HISTORY to mehta;
+
+7 rows selected.
+
+SQL> set feedback off
+SQL> select 'grant select,update on '||owner||'.'||object_name||' to mehta;' from dba_objects where owner like 'HR' and object_type like 'TABLE';
+
+grant select,update on HR.REGIONS to mehta;
+grant select,update on HR.COUNTRIES to mehta;
+grant select,update on HR.LOCATIONS to mehta;
+grant select,update on HR.DEPARTMENTS to mehta;
+grant select,update on HR.JOBS to mehta;
+grant select,update on HR.EMPLOYEES to mehta;
+grant select,update on HR.JOB_HISTORY to mehta;
+SQL> spool /home/oracle/audodata.sql
+SQL> spool off
+SQL> spool /home/oracle/automate.sql
+    
+     || TAB 2 ||
+
+SQL> r
+set ecco off
+set feedback off
+set heading off
+set termout off
+spool /home/oracle/mehta.sql
+'  1* select grant select,update on '||owner||'.'||object_name||' to mehta;' from dba_objects where owner like 'HR' and object_type like 'TABLE'
+spool off
+set ecco on
+set feedback on
+set heading on
+set termout on
+@/home/oracle/mehta.sql
+col grantee for a20
+col privilege for a20
+col table_name for a20
+col owner for a20
+col grantor for a20
+select grantee,table_name,privilege,owner,grantor from dba_tab_privs where grantee like 'MEHTA';                             
+SQL> spool off
+~                                                                                                                                                     
+~                                                                                                                                                     
+~                                                                                                                                                     
+~                                                                                                                                                     
+~                                                                                                                                                     
+~                                                                                                                                                     
+~                                                                                                                                                     
+~                                                                                                                                                     
+-- INSERT --                                                                                                                        5,16          All
+
+   || TAB 2 ||
+
+
