@@ -200,3 +200,8 @@ SQL> commit
 Commit complete.
 
 SQL> 
+
+
+# LATCH 🛡️
+
+it as a very short-term lock that exists only for the duration of a small operation—measured in microseconds or milliseconds—just enough to ensure safe, consistent access to a memory area.
