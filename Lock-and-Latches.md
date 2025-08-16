@@ -25,7 +25,7 @@ SQL> grant select,update on scott.emp to dto_2;
 Grant succeeded.
 SQL> select SID,SERIAL#,USERNAME from v$session where username='DTO_1';
 
-       SID    SERIAL#
+       SID    SERIAL
 ---------- ----------
 USERNAME
 --------------------------------------------------------------------------------
