@@ -1,6 +1,5 @@
 # Types of locks and how they occurs 🔒
 
-
 SQL> create user dto_1 identified by sha;
 
 User created.
@@ -25,11 +24,6 @@ SQL> grant select,update on scott.emp to dto_2;
 
 Grant succeeded.
 SQL> select SID,SERIAL#,USERNAME from v$session where username='DTO_1';
-
-       SID    SERIAL
----------- ----------
-USERNAME
---------------------------------------------------------------------------------
 	71	33545
 SQL> col username for a20 
 SQL> /
