@@ -1,5 +1,6 @@
 # Types of locks and how they occurs 🔒
 
+
 SQL> create user dto_1 identified by sha;
 
 User created.
