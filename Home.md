@@ -6,5 +6,3 @@
 📊 Experienced in **Performance Monitoring**, **Capacity Planning**, and **Security Hardening**.  
 🌐 Always exploring **Automation with Shell & Python** to make DBA life easier.  
 
----
-📫 **Let's Connect:** [LinkedIn](https://linkedin.com/in/yourprofile) • [Email](mailto:you@example.com)
