@@ -113,8 +113,8 @@ SYSDATE
 
 SQL> select sysdate from dual@dblink;
 
------if there is a checking in a security then stop the firewall otherwise ping will not shown and also disable the firewall permanantly for this run the command given below 
-
+if there is a checking in a security then stop the firewall otherwise ping will not shown and also disable the firewall permanantly for this run the command given below 
+---------------------------------------------------------------------------------------------------------------------------------
 > systemctl stop firewalld
 
 > systemctl disable firewalld
