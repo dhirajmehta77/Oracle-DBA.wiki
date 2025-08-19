@@ -1,6 +1,4 @@
 Welcome to the Oracle-DBA wiki!
-#  Architecture Diagram 
-![image](https://github.com/user-attachments/assets/5136d343-04b7-42c4-92cb-2e78d80d2066)
 #  class 1 
 ![image](https://github.com/user-attachments/assets/6adf00e2-7e92-4d37-9f31-f5974b62e452)
 #  class 2
