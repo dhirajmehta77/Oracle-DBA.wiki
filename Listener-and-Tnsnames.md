@@ -48,7 +48,7 @@ Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=10.25.41.110)(PORT=1521)
 
 Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=10.25.41.110)(PORT=1521)))
 STATUS of the LISTENER
-------------------------
+
 Alias                     LISTENER
 Version                   TNSLSNR for Linux: Version 19.0.0.0.0 - Production
 Start Date                19-AUG-2025 19:46:50
@@ -131,7 +131,7 @@ Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=10.25.41.110)(PORT=1521)
 
 Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=10.25.41.110)(PORT=1521)))
 STATUS of the LISTENER
-------------------------
+
 Alias                     LISTENER
 Version                   TNSLSNR for Linux: Version 19.0.0.0.0 - Production
 Start Date                19-AUG-2025 20:15:54
