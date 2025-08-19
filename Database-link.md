@@ -34,7 +34,7 @@ Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=10.25.41.110)(PORT=1521)
 
 Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=10.25.41.110)(PORT=1521)))
 STATUS of the LISTENER
-------------------------
+
 Alias                     LISTENER
 Version                   TNSLSNR for Linux: Version 19.0.0.0.0 - Production
 Start Date                19-AUG-2025 15:26:30
@@ -56,9 +56,9 @@ USER is "SCOTT"
 SQL> select * from tab;
 
 TNAME
---------------------------------------------------------------------------------
+
 TABTYPE        CLUSTERID
-------------- ----------
+
 EMP
 TABLE
 
@@ -70,9 +70,9 @@ TABLE
 
 
 TNAME
---------------------------------------------------------------------------------
+
 TABTYPE        CLUSTERID
-------------- ----------
+
 SALGRADE
 TABLE
 
@@ -108,13 +108,13 @@ SQL> create public database link dblink connect to scott identified tiger using 
 SQL> select sysdate from dual;
 
 SYSDATE
----------
+
 19-AUG-25
 
 SQL> select sysdate from dual@dblink;
 
-## if there is a checking in a security then stop the firewall otherwitse ping will not shown and also disable the firewall permanantly for this run the command given below 
+## if there is a checking in a security then stop the firewall otherwise ping will not shown and also disable the firewall permanantly for this run the command given below 
 
-> # systemctl stop firewalld
-> # systemctl disable firewalld
+> systemctl stop firewalld
+> systemctl disable firewalld
 
