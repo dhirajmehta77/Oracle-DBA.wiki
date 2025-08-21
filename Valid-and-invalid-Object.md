@@ -63,7 +63,7 @@ SQL>  select owner,view_name,text from dba_views where view_name='EMP_D';
 OWNER		     VIEW_NAME
 -------------------- --------------------
 TEXT
---------------------------------------------------------------------------------
+
 SCOTT		     EMP_D
 select empno,ename,sal from emp
 
@@ -71,7 +71,7 @@ SQL> set lin 200 pages 200
 SQL> /
 
 OWNER		     VIEW_NAME		  TEXT
--------------------- -------------------- --------------------------------------------------------------------------------
+-------------------- -------------------- 
 SCOTT		     EMP_D		  select empno,ename,sal from emp
 
 
@@ -126,7 +126,7 @@ Session altered.
 
 
 TIMESTAMP
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 COMP_TIMESTAMP UTLRP_BGN	      2025-08-21 18:31:44
 
 DOC>   The following PL/SQL block invokes UTL_RECOMP to recompile invalid
@@ -168,7 +168,7 @@ PL/SQL procedure successfully completed.
 
 
 TIMESTAMP
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 COMP_TIMESTAMP UTLRP_END	      2025-08-21 18:31:46
 
 DOC> The following query reports the number of invalid objects.
@@ -180,7 +180,7 @@ DOC> fixed before attempting to recompile these objects.
 DOC>#
 
 OBJECTS WITH ERRORS
--------------------
+
 		  0
 
 DOC> The following query reports the number of exceptions caught during
@@ -193,7 +193,7 @@ DOC>	   logged into this table: they go into DBA_ERRORS instead.
 DOC>#
 
 ERRORS DURING RECOMPILATION
----------------------------
+
 			  0
 
 
