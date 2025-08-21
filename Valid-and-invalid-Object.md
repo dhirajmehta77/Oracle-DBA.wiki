@@ -1,0 +1,252 @@
+# Valid Object
+
+> An object is Valid when it is compiled successfully and can be used without errors.
+> Compiled and ready to use.
+
+#  Invalid Object
+
+> An object becomes Invalid when it is in an error state or when its dependent objects are changed, dropped, or modified.
+> Exists in DB but cannot be executed until recompiled.
+
+
+# How to check if an object is valid or invalid
+
+SQL> select count(*) from dba_tablespaces;
+
+  COUNT(*)
+----------
+	 8
+
+SQL> select count(*)from dba_objects;    
+
+  COUNT(*)
+----------
+     72511
+
+SQL> grant create view to scott;
+
+Grant succeeded.
+
+SQL> desc dba_views;
+ Name					   Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ OWNER					   NOT NULL VARCHAR2(128)
+ VIEW_NAME				   NOT NULL VARCHAR2(128)
+ TEXT_LENGTH					    NUMBER
+ TEXT						    LONG
+ TEXT_VC					    VARCHAR2(4000)
+ TYPE_TEXT_LENGTH				    NUMBER
+ TYPE_TEXT					    VARCHAR2(4000)
+ OID_TEXT_LENGTH				    NUMBER
+ OID_TEXT					    VARCHAR2(4000)
+ VIEW_TYPE_OWNER				    VARCHAR2(128)
+ VIEW_TYPE					    VARCHAR2(128)
+ SUPERVIEW_NAME 				    VARCHAR2(128)
+ EDITIONING_VIEW				    VARCHAR2(1)
+ READ_ONLY					    VARCHAR2(1)
+ CONTAINER_DATA 				    VARCHAR2(1)
+ BEQUEATH					    VARCHAR2(12)
+ ORIGIN_CON_ID					    NUMBER
+ DEFAULT_COLLATION				    VARCHAR2(100)
+ CONTAINERS_DEFAULT				    VARCHAR2(3)
+ CONTAINER_MAP					    VARCHAR2(3)
+ EXTENDED_DATA_LINK				    VARCHAR2(3)
+ EXTENDED_DATA_LINK_MAP 			    VARCHAR2(3)
+ HAS_SENSITIVE_COLUMN				    VARCHAR2(3)
+ ADMIT_NULL					    VARCHAR2(3)
+ PDB_LOCAL_ONLY 				    VARCHAR2(3)
+
+SQL> col owner for a20
+SQL> col view_name for a20
+SQL> select owner,view_name,text from dba_views where view_name='EMP_V';
+
+OWNER		     VIEW_NAME
+-------------------- --------------------
+TEXT
+--------------------------------------------------------------------------------
+SCOTT		     EMP_V
+select empno,ename,sal from emp
+
+
+SQL> set lin 200 pages 200
+SQL> /
+
+OWNER		     VIEW_NAME		  TEXT
+-------------------- -------------------- --------------------------------------------------------------------------------
+SCOTT		     EMP_V		  select empno,ename,sal from emp
+
+SQL> desc dba_objects;
+ Name														   Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ OWNER															    VARCHAR2(128)
+ OBJECT_NAME														    VARCHAR2(128)
+ SUBOBJECT_NAME 													    VARCHAR2(128)
+ OBJECT_ID														    NUMBER
+ DATA_OBJECT_ID 													    NUMBER
+ OBJECT_TYPE														    VARCHAR2(23)
+ CREATED														    DATE
+ LAST_DDL_TIME														    DATE
+ TIMESTAMP														    VARCHAR2(19)
+ STATUS 														    VARCHAR2(7)
+ TEMPORARY														    VARCHAR2(1)
+ GENERATED														    VARCHAR2(1)
+ SECONDARY														    VARCHAR2(1)
+ NAMESPACE														    NUMBER
+ EDITION_NAME														    VARCHAR2(128)
+ SHARING														    VARCHAR2(18)
+ EDITIONABLE														    VARCHAR2(1)
+ ORACLE_MAINTAINED													    VARCHAR2(1)
+ APPLICATION														    VARCHAR2(1)
+ DEFAULT_COLLATION													    VARCHAR2(100)
+ DUPLICATED														    VARCHAR2(1)
+ SHARDED														    VARCHAR2(1)
+ CREATED_APPID														    NUMBER
+ CREATED_VSNID														    NUMBER
+ MODIFIED_APPID 													    NUMBER
+ MODIFIED_VSNID 													    NUMBER
+
+
+
+
+
+
+
+
+        ||||| TAB 2 |||||
+
+SQL> show user
+USER is "SCOTT"
+SQL> set lin 200 pages 200
+SQL> select * from emp;                 
+
+     EMPNO ENAME      JOB	       MGR HIREDATE	    SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7369 SMITH      CLERK	      7902 17-DEC-80	    800 		   20
+      7499 ALLEN      SALESMAN	      7698 20-FEB-81	   1600        300	   30
+      7521 WARD       SALESMAN	      7698 22-FEB-81	   1250        500	   30
+      7566 JONES      MANAGER	      7839 02-APR-81	   2975 		   20
+      7654 MARTIN     SALESMAN	      7698 28-SEP-81	   1250       1400	   30
+      7698 BLAKE      MANAGER	      7839 01-MAY-81	   2850 		   30
+      7782 CLARK      MANAGER	      7839 09-JUN-81	   2450 		   10
+      7788 SCOTT      ANALYST	      7566 19-APR-87	   3000 		   20
+      7839 KING       PRESIDENT 	   17-NOV-81	   5000 		   10
+      7844 TURNER     SALESMAN	      7698 08-SEP-81	   1500 	 0	   30
+      7876 ADAMS      CLERK	      7788 23-MAY-87	   1100 		   20
+      7900 JAMES      CLERK	      7698 03-DEC-81	    950 		   30
+      7902 FORD       ANALYST	      7566 03-DEC-81	   3000 		   20
+      7934 MILLER     CLERK	      7782 23-JAN-82	   1300 		   10
+
+14 rows selected.
+
+SQL> create view emp_v as empno,ename,salary from emp;
+create view emp_v as empno,ename,salary from emp
+                     *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword
+
+
+SQL> create view emp_v as select empno,ename,salary from emp;
+create view emp_v as select empno,ename,salary from emp
+                                        *
+ERROR at line 1:
+ORA-00904: "SALARY": invalid identifier
+
+
+SQL> create view emp_v as select empno,ename,sal from emp;
+create view emp_v as select empno,ename,sal from emp
+            *
+ERROR at line 1:
+ORA-01031: insufficient privileges
+
+
+SQL> /
+
+View created.
+
+SQL> select * from emp_v;
+
+     EMPNO ENAME	     SAL
+---------- ---------- ----------
+      7369 SMITH	     800
+      7499 ALLEN	    1600
+      7521 WARD 	    1250
+      7566 JONES	    2975
+      7654 MARTIN	    1250
+      7698 BLAKE	    2850
+      7782 CLARK	    2450
+      7788 SCOTT	    3000
+      7839 KING 	    5000
+      7844 TURNER	    1500
+      7876 ADAMS	    1100
+      7900 JAMES	     950
+      7902 FORD 	    3000
+      7934 MILLER	    1300
+
+14 rows selected.
+
+SQL> update emp_v set sal=1200 where empno=7369;
+
+1 row updated.
+
+SQL> commit
+  2  ;
+
+Commit complete.
+
+SQL> select * from emp;
+
+     EMPNO ENAME      JOB	       MGR HIREDATE	    SAL       COMM     DEPTNO
+---------- ---------- --------- ---------- --------- ---------- ---------- ----------
+      7369 SMITH      CLERK	      7902 17-DEC-80	   1200 		   20
+      7499 ALLEN      SALESMAN	      7698 20-FEB-81	   1600        300	   30
+      7521 WARD       SALESMAN	      7698 22-FEB-81	   1250        500	   30
+      7566 JONES      MANAGER	      7839 02-APR-81	   2975 		   20
+      7654 MARTIN     SALESMAN	      7698 28-SEP-81	   1250       1400	   30
+      7698 BLAKE      MANAGER	      7839 01-MAY-81	   2850 		   30
+      7782 CLARK      MANAGER	      7839 09-JUN-81	   2450 		   10
+      7788 SCOTT      ANALYST	      7566 19-APR-87	   3000 		   20
+      7839 KING       PRESIDENT 	   17-NOV-81	   5000 		   10
+      7844 TURNER     SALESMAN	      7698 08-SEP-81	   1500 	 0	   30
+      7876 ADAMS      CLERK	      7788 23-MAY-87	   1100 		   20
+      7900 JAMES      CLERK	      7698 03-DEC-81	    950 		   30
+      7902 FORD       ANALYST	      7566 03-DEC-81	   3000 		   20
+      7934 MILLER     CLERK	      7782 23-JAN-82	   1300 		   10
+
+14 rows selected.
+
+SQL> desc emp;                                
+ Name														   Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ EMPNO														   NOT NULL NUMBER(4)
+ ENAME															    VARCHAR2(10)
+ JOB															    VARCHAR2(9)
+ MGR															    NUMBER(4)
+ HIREDATE														    DATE
+ SAL															    NUMBER(7,2)
+ COMM															    NUMBER(7,2)
+ DEPTNO 														    NUMBER(2)
+
+SQL> alter table emp modify ename varchar2(30);
+
+Table altered.
+
+SQL> /
+
+Table altered.
+
+SQL> desc emp;
+ Name														   Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ EMPNO														   NOT NULL NUMBER(4)
+ ENAME															    VARCHAR2(30)
+ JOB															    VARCHAR2(9)
+ MGR															    NUMBER(4)
+ HIREDATE														    DATE
+ SAL															    NUMBER(7,2)
+ COMM															    NUMBER(7,2)
+ DEPTNO 														    NUMBER(2)
+
+
+
+
+
