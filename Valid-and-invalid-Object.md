@@ -14,13 +14,13 @@
 SQL> select count(*) from dba_tablespaces;
 
   COUNT(*)
-----------
+
 	 8
 
 SQL> select count(*)from dba_objects;    
 
   COUNT(*)
-----------
+
      72511
 
 SQL> grant create view to scott;
