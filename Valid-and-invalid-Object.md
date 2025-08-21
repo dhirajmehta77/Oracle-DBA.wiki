@@ -63,7 +63,7 @@ SQL> select owner,view_name,text from dba_views where view_name='EMP_V';
 OWNER		     VIEW_NAME
 -------------------- --------------------
 TEXT
---------------------------------------------------------------------------------
+
 SCOTT		     EMP_V
 select empno,ename,sal from emp
 
