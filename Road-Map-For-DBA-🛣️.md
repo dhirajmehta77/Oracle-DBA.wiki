@@ -1,4 +1,4 @@
-🔹 Stage 1: Basics (Foundation)
+# 🔹 Stage 1: Basics (Foundation)
 
 Database kya hai, types (RDBMS, NoSQL)
 
@@ -12,7 +12,7 @@ User Process vs Server Process
 
 👉 Ye stage tumhe overall picture samjhata hai.
 
-🔹 Stage 2: Installation & Configuration
+# 🔹 Stage 2: Installation & Configuration
 
 Oracle software installation (Linux/Windows)
 
@@ -24,7 +24,7 @@ Startup stages: NOMOUNT → MOUNT → OPEN
 
 👉 Yaha tum database ko boot aur configure karna seekhoge.
 
-🔹 Stage 3: Storage Structures
+# 🔹 Stage 3: Storage Structures
 
 Control files
 
@@ -36,7 +36,7 @@ Data dictionary views (DBA_, V$ views)
 
 👉 Yaha se tum database ke andar ka skeleton samjh jaoge.
 
-🔹 Stage 4: User & Security Management
+# 🔹 Stage 4: User & Security Management
 
 User creation, roles, privileges
 
@@ -46,7 +46,7 @@ Profiles (resource limits, password policy)
 
 👉 Ye DBA ka security side hai.
 
-🔹 Stage 5: Backup & Recovery (Most Important)
+# 🔹 Stage 5: Backup & Recovery (Most Important)
 
 Types of backups: Logical (Export/Import), Physical (RMAN)
 
@@ -58,7 +58,7 @@ Archivelog mode vs Noarchivelog mode
 
 👉 Ye hi DBA ka hardest & most demanded skill hai.
 
-🔹 Stage 6: Performance & Tuning
+# 🔹 Stage 6: Performance & Tuning
 
 Indexing & Query tuning
 
@@ -70,7 +70,7 @@ Memory tuning (SGA, PGA)
 
 👉 Ye expert-level tuning hai, jaha companies jyada paisa deti hai.
 
-🔹 Stage 7: Advanced DBA
+# 🔹 Stage 7: Advanced DBA
 
 Data Guard (standby database)
 
