@@ -28,7 +28,7 @@ SQL> select ts#,name,bigfile from v$tablespace;
 SQL> select name from v$tablespace;
 
 NAME
-------------------------------
+
 SYSAUX
 SYSTEM
 UNDOTBS1
@@ -41,7 +41,7 @@ Tablespace altered.
 SQL> select file_name,tablespace_name,online_status from dba_data_files;
 
 FILE_NAME
-------
+
 TABLESPACE_NAME 	       ONLINE_
 ------------------------------ -------
 /u01/app/oracle/oradata/PROD/system01.dbf
@@ -55,7 +55,7 @@ USERS			       ONLINE
 
 
 FILE_NAME
--------
+
 TABLESPACE_NAME 	       ONLINE_
 ------------------------------ -------
 /u01/app/oracle/oradata/PROD/undotbs01.dbf
@@ -67,7 +67,7 @@ Tablespace altered.
 SQL> select file_name,tablespace_name,online_status from dba_data_files;
 
 FILE_NAME
----------
+
 TABLESPACE_NAME 	       ONLINE_
 ------------------------------ -------
 /u01/app/oracle/oradata/PROD/system01.dbf
@@ -81,7 +81,7 @@ USERS			       ONLINE
 
 
 FILE_NAME
----------
+
 TABLESPACE_NAME 	       ONLINE_
 ------------------------------ -------
 /u01/app/oracle/oradata/PROD/undotbs01.dbf
@@ -111,7 +111,7 @@ Tablespace altered.
 SQL> select file_name,tablespace_name,online_status from dba_data_files;
 
 FILE_NAME
------------------
+
 TABLESPACE_NAME 	       ONLINE_
 ------------------------------ -------
 /u01/app/oracle/oradata/PROD/system01.dbf
@@ -125,7 +125,7 @@ USERS			       OFFLINE
 
 
 FILE_NAME
-------------
+
 TABLESPACE_NAME 	       ONLINE_
 ------------------------------ -------
 /u01/app/oracle/oradata/PROD/undotbs01.dbf
