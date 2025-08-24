@@ -82,7 +82,7 @@ Patching & Upgrades
 
 👉 Ye sab enterprise-level skills hain, jisme DBA ki demand aur salary dono upar.
 
-# ✅ Learning Strategy (Bihari Style 💪)
+# ✅ Learning Strategy 
 
 Daily 2–3 ghanta practice (theory se jyada LAB)
 
