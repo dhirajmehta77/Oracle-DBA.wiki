@@ -137,7 +137,7 @@ SQL> alter tablespace users online;
 Tablespace altered.
 
 
-# How to create Tablespace
+# How to create Tablespace/Datafile
 
 
 SQL> create tablespace zudio datafile '/u01/app/oracle/oradata/PROD/zudio01.dbf' size 100M;
