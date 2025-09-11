@@ -1,4 +1,5 @@
 # Backup 
+
 > A backup is simply a copy of the database files (spfile, datafiles, control files, redo logs, etc.) taken at a certain point in time.
 > Reason:-
 To protect against data loss ( hardware failure, virus attack, human error )
@@ -59,20 +60,7 @@ level 0 +tag
 level 1 
  
 
-# Restore
-
-> Restore means bringing back the database files from a backup.
-> If a file is lost, corrupted, or accidentally deleted, you restore it from the backup copy.
-
-# Recovery
-
-> Recovery means applying redo logs or archived logs to the restored files so that the database becomes consistent and up to date.
-> This process rolls forward all the committed changes that happened after the backup.
-> Recovery moves the database from the backup state to the latest consistent state.
-> Making the database consistent & current
-
-
-# how to take backup and restore it ( Using RMAN tool )
+# how to take backup  ( Using RMAN tool )
 
 
 > first of all we check the database is it in archive mode 
