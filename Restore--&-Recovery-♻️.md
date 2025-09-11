@@ -188,7 +188,7 @@ cataloging files...
 cataloging done
 
 List of Cataloged Files
-===
+
 File Name: /u01/app/oracle/fast_recovery_area/PROD/archivelog/2025_09_11/o1_mf_1_70_nd56vof7_.arc
 File Name: /u01/app/oracle/fast_recovery_area/PROD/archivelog/2025_09_11/o1_mf_1_71_nd56wy9k_.arc
 File Name: /u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_11/o1_mf_s_1211554188_nd551nh6_.bkp
