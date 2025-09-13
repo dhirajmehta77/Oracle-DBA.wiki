@@ -31,7 +31,7 @@ it listen for incoming client connection requests from SQL*Plus and allow them t
 
 > first check the ip add and network must be running
 
-SQL> !netmgr
+<pre>***SQL> !netmgr
 
 SQL> !lsnrctl start
 
@@ -171,7 +171,7 @@ total 12
 drwxr-xr-x. 2 oracle oinstall   64 Apr 17  2019 samples
 -rw-r--r--. 1 oracle oinstall  337 Aug  3 18:22 tnsnames.ora
 -rw-r--r--. 1 oracle oinstall  467 Aug 19 19:52 listener.ora
-[oracle@localhost admin]$ vi tnsnames.ora
+[oracle@localhost admin]$ vi tnsnames.ora<pre>***
 
 
 
