@@ -18,7 +18,7 @@
 > it contain table
 
 
-SQL> !netmgr
+<pre>***SQL> !netmgr
 
 SQL> !lsnrctl start
 
@@ -78,7 +78,7 @@ SALGRADE
 TABLE
 
 
-SQL> 
+SQL>***</pre>
 
 
 
@@ -87,7 +87,7 @@ SQL>
 > tnsnames/connection sting
 
 
-SQL> !netmgr
+<pre>***SQL> !netmgr
 
 SQL> !netmgr
 
@@ -112,7 +112,7 @@ SYSDATE
 
 19-AUG-25
 
-SQL> select sysdate from dual@dblink;
+SQL> select sysdate from dual@dblink;***</pre>
 
 
            ||||  if there is a checking in a security then stop the firewall otherwise ping will not shown and also disable the firewall permanantly for this run the command given below  ||||
