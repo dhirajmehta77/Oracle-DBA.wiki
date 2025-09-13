@@ -34,7 +34,7 @@ SQL> /
 SQL>  select SID,SERIAL#,USERNAME from v$session where username='DTO_2';
 
        SID    SERIAL# USERNAME
----------- ---------- --------------------
+---------- ---------- -------------------
 	65	63611 DTO_2
 
 Enter user-name: scott
@@ -46,7 +46,7 @@ Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
 Version 19.3.0.0.0
 SQL> desc scott.emp
  Name					   Null?    Type
- ----------------------------------------- -------- ----------------------------
+ 
  EMPNO					   NOT NULL NUMBER(4)
  ENAME						    VARCHAR2(10)
  JOB						    VARCHAR2(9)
@@ -65,7 +65,7 @@ ORA-00054: resource busy and acquire with NOWAIT specified or timeout expired***
 
 
        
-          ||||||| TAB 2 |||||
+>  TAB 2 
 
 
      <pre>***SQL> show user 
@@ -105,7 +105,7 @@ Commit complete.
 SQL> select * from scott.t1;
 
 	ID NAME  LOC
----------- ----- ----------
+
 	10 A	 kol
 	11 A	 kol
 
@@ -125,7 +125,7 @@ SQL>***</pre>
 
 
 
-          ||||||| TAB 3 |||||
+> TAB 3
 
 
  <pre>***[oracle@vbox ~]$ . oraenv
