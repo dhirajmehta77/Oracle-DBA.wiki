@@ -38,7 +38,7 @@ total 10500
 [oracle@localhost dbs]$ rm spfileprod.ora***<pre>
 
 
-> > > > > Restore
+> Restore
 
 
 <pre>***[oracle@localhost ~]$ . oraenv
@@ -95,7 +95,7 @@ Finished restore at 11-SEP-25<pre>***
 
 
 you must have backup of control file and if you already have control file then remove it first
-> > > > > > command 
+> command 
 
 
 <pre>***[oracle@localhost ~]$ cd /u01/app/oracle/oradata/PROD/
@@ -134,7 +134,7 @@ drwxr-x---. 2 oracle oinstall        6 Jun 11 06:25 onlinelog
 
 
 
-> > > > > > > Restore
+> Restore
 
 
 <pre>***[oracle@localhost ~]$ . oraenv
