@@ -76,7 +76,7 @@ The command completed successfully***</pre>
 
 ## Location
 
-[oracle@localhost ~]$ cd /u01/app/oracle/product/19.0.0/dbhome_1/network/admin
+<pre>***[oracle@localhost ~]$ cd /u01/app/oracle/product/19.0.0/dbhome_1/network/admin
 [oracle@localhost admin]$ pwd
 /u01/app/oracle/product/19.0.0/dbhome_1/network/admin
 [oracle@localhost admin]$ ls -rtl
@@ -85,7 +85,7 @@ total 12
 drwxr-xr-x. 2 oracle oinstall   64 Apr 17  2019 samples
 -rw-r--r--. 1 oracle oinstall  337 Aug  3 18:22 tnsnames.ora
 -rw-r--r--. 1 oracle oinstall  467 Aug 18 17:44 listener.ora
-[oracle@localhost admin]$ vi listener.ora
+[oracle@localhost admin]$ vi listener.ora***</pre>
 
 
 # Tnsnames
@@ -111,7 +111,7 @@ Tnsnames is a client-side configuration file in Oracle Networking that defines n
 
 ## How to create Tnsnames
 
-SQL> !netmgr
+<pre>***SQL> !netmgr
 SQL> lsnrctl start
 SP2-0734: unknown command beginning "lsnrctl st..." - rest of line ignored.
 SQL> !lsnrctl start
@@ -155,12 +155,12 @@ Used parameter files:
 
 
 Used TNSNAMES adapter to resolve the alias
-Attempting to contact (DESCRIPTION = (ADDRESS_LIST = (ADDRESS = (PROTOCOL = TCP)(HOST = 192.168.56.100)(PORT = 1521))) (CONNECT_DATA = (SERVICE_NAME = PROD)))
+Attempting to contact (DESCRIPTION = (ADDRESS_LIST = (ADDRESS = (PROTOCOL = TCP)(HOST = 192.168.56.100)(PORT = 1521))) (CONNECT_DATA = (SERVICE_NAME = PROD)))***</pre>
 
 
 ## Location
 
-[oracle@localhost admin]$ cd /u01/app/oracle/product/19.0.0/dbhome_1/network/admin
+<pre>***[oracle@localhost admin]$ cd /u01/app/oracle/product/19.0.0/dbhome_1/network/admin
 [oracle@localhost admin]$ pwd
 /u01/app/oracle/product/19.0.0/dbhome_1/network/admin
 [oracle@localhost admin]$ ls -rtl
@@ -169,7 +169,7 @@ total 12
 drwxr-xr-x. 2 oracle oinstall   64 Apr 17  2019 samples
 -rw-r--r--. 1 oracle oinstall  337 Aug  3 18:22 tnsnames.ora
 -rw-r--r--. 1 oracle oinstall  467 Aug 19 19:52 listener.ora
-[oracle@localhost admin]$ vi tnsnames.ora<pre>***
+[oracle@localhost admin]$ vi tnsnames.ora***</pre>
 
 
 
