@@ -78,6 +78,19 @@ channel ORA_DISK_1: SID=38 device type=DISK
 channel ORA_DISK_1: restoring spfile from AUTOBACKUP /u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_11/o1_mf_s_1211554188_nd551nh6_.bkp
 channel ORA_DISK_1: SPFILE restore from AUTOBACKUP complete
 Finished restore at 11-SEP-25<pre>***
+
+
+
+
+
+
+
+
+
+
+
+
+
 # How to restore control file 
 
 
