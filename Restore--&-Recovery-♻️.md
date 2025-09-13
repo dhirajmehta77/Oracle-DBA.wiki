@@ -422,7 +422,7 @@ Finished backup at 13-SEP-25
 
 Starting Control File and SPFILE Autobackup at 13-SEP-25
 piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_13/o1_mf_s_1211695151_nd9gprb8_.bkp comment=NONE
-Finished Control File and SPFILE Autobackup at 13-SEP-25<pre>***
+Finished Control File and SPFILE Autobackup at 13-SEP-25
 
 |||||  TAB -2 |||||
 
