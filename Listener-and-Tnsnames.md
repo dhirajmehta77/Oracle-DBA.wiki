@@ -72,7 +72,7 @@ LSNRCTL for Linux: Version 19.0.0.0.0 - Production on 19-AUG-2025 19:47:08
 Copyright (c) 1991, 2019, Oracle.  All rights reserved.
 
 Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=10.25.41.110)(PORT=1521)))
-The command completed successfully<pre>***
+The command completed successfully***</pre>
 
 ## Location
 
