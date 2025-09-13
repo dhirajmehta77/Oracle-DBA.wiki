@@ -68,7 +68,7 @@ ORA-00054: resource busy and acquire with NOWAIT specified or timeout expired***
 >  TAB 2 
 
 
-     <pre>***SQL> show user 
+<pre>***SQL> show user 
 USER is "DTO_1"
 SQL> set lin 200 pages 200
 SQL> select * from scott.emp
