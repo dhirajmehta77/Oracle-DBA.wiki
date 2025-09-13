@@ -30,18 +30,18 @@ Business continuty
 > Backup taken while the database is running and available for users.
 > it is a inconsistant backup , but can be made consistent using redo/archived logs.
 
-> > > Incremental backup
+> >  Incremental backup
 
 > An incremental backup only backs up the data that has changed since the last backup ( blocks/tables )
 > Level 0 Backup → Complete backup (baseline).
 > Level 1 Backup → Only changed blocks after last backup.
 
-> > > Differential Backup
+> >  Differential Backup
 
 > Differential Backup→ Changes since the last Level 0 or Level 1.
 > Cumulative Backup → All changes since the last Level 0.
 
-> > > > > > > RMAN  (Recovery Manager)
+> >  RMAN  (Recovery Manager)
 
 > RMAN is an Oracle tool used for backup, restore, and recovery of the Oracle Database.
 > we take physical backup from RMAN
@@ -63,12 +63,12 @@ level 1
 # how to take backup  ( Using RMAN tool )
 
 
-> first of all we check the database is it in archive mode 
-> > > > > command
+>>  first of all we check the database is it in archive mode 
+>  command
 
 
 
-SQL> archive log list;
+<pre>***SQL> archive log list;
 Database log mode	       Archive Mode
 Automatic archival	       Enabled
 Archive destination	       USE_DB_RECOVERY_FILE_DEST
@@ -77,11 +77,11 @@ Next log sequence to archive   69
 Current log sequence	       69
 
 
-> If the database is in no archive mode then follow the step given below 
+> > If the database is in no archive mode then follow the step given below 
 
-* shut down the daatabase
-* startup in mount mode 
-> > > > > command 
+> shut down the daatabase
+> startup in mount mode 
+> command 
 
 
 
@@ -116,7 +116,7 @@ Current log sequence	       69
 
 
 
-> > > > > > > No archive to Archive mode 
+> No archive to Archive mode 
 
 SQL> shu immediate
 ORA-01507: database not mounted
@@ -149,7 +149,7 @@ Current log sequence	       69
 
 
 
-> > > > > > > > > BACKUP DATABASE 
+> BACKUP DATABASE 
 
 
 [oracle@localhost ~]$ . oraenv
@@ -211,7 +211,7 @@ RMAN>
 
 
 
-> > > > > > > Physical backup location
+> Physical backup location
 
 
 [oracle@localhost ~]$ cd /u01/app/oracle/fast_recovery_area/PROD
@@ -251,7 +251,7 @@ total 1293424
 
 
 
-> > > > > > > > Backup spfile 
+> Backup spfile 
 
 
 RMAN> backup spfile;
@@ -274,7 +274,7 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25
 
 
 
-> > > > > > Backup control file
+> Backup control file
 
 
 
@@ -297,7 +297,7 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25
 
 
 
-> > > > > > > specific datafile 
+> specific datafile 
 
 
 
@@ -319,7 +319,7 @@ piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_11/o1_mf
 Finished Control File and SPFILE Autobackup at 11-SEP-25
 
 
-> > > > > > datafile by file id 
+> datafile by file id 
 
 
 RMAN> backup datafile 8;
@@ -341,7 +341,7 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25
 
 
 
-> > > > > > > Backup database plus archive log
+> Backup database plus archive log
 
 
 
@@ -451,7 +451,7 @@ channel ORA_DISK_1: starting piece 1 at 11-SEP-25
 
 
 
-> > > > > > > specific sequence number 
+> specific sequence number 
 
 
 
@@ -474,7 +474,7 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25
 
 
 
-> > > > > > Backup incremental level 0 database
+> Backup incremental level 0 database
 
 
 RMAN> backup incremental level 0 database;
@@ -502,7 +502,7 @@ Finished backup at 11-SEP-25
 
 Starting Control File and SPFILE Autobackup at 11-SEP-25
 piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_11/o1_mf_s_1211556362_nd575m2t_.bkp comment=NONE
-Finished Control File and SPFILE Autobackup at 11-SEP-25
+Finished Control File and SPFILE Autobackup at 11-SEP-25<pre>***
 
 
 
