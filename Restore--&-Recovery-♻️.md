@@ -14,7 +14,7 @@
 
 
 you must have backup of spfile and if you already have spfile/pfile then remove it first
-> > > > > > command 
+> command 
 
 
 
