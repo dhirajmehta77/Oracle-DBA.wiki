@@ -1,6 +1,6 @@
 # Types of locks and how they occurs 🔒
 
-SQL> create user dto_1 identified by sha;
+<pre>***SQL> create user dto_1 identified by sha;
 
 User created.
 
@@ -60,7 +60,7 @@ SQL> alter table emp modify ename varchar2(30);
 alter table emp modify ename varchar2(30)
             *
 ERROR at line 1:
-ORA-00054: resource busy and acquire with NOWAIT specified or timeout expired
+ORA-00054: resource busy and acquire with NOWAIT specified or timeout expired***</pre>
 
 
 
@@ -68,7 +68,7 @@ ORA-00054: resource busy and acquire with NOWAIT specified or timeout expired
           ||||||| TAB 2 |||||
 
 
-     SQL> show user 
+     <pre>***SQL> show user 
 USER is "DTO_1"
 SQL> set lin 200 pages 200
 SQL> select * from scott.emp
@@ -120,16 +120,15 @@ SQL> update scott.t1 set name='HOH' where id=10;
 SQL> commit
   2  ;
 
-Commit complete.
-
-SQL> 
+Commit complete. 
+SQL>***</pre>
 
 
 
           ||||||| TAB 3 |||||
 
 
-[oracle@vbox ~]$ . oraenv
+ <pre>***[oracle@vbox ~]$ . oraenv
 ORACLE_SID = [oracle] ? prod
 The Oracle base has been set to /u01/app/oracle
 [oracle@vbox ~]$ sqlplus dto_2/sha
@@ -199,7 +198,7 @@ SQL> commit
 
 Commit complete.
 
-SQL> 
+SQL>***</pre>
 
 
 # LATCH 🛡️
