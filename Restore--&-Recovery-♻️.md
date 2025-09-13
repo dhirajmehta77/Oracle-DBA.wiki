@@ -17,6 +17,8 @@ you must have backup of spfile and if you already have spfile/pfile then remove 
 > > > > > > command 
 
 
+
+***
 [oracle@localhost 2025_09_11]$ cd /u01/app/oracle/product/19.0.0/dbhome_1/dbs
 [oracle@localhost dbs]$ ll
 total 10500
@@ -36,6 +38,8 @@ total 10500
 -rw-r-----. 1 oracle oinstall     3584 Sep 11 14:48 spfileprod.ora
 [oracle@localhost dbs]$ rm spfileprod.ora
 
+
+***
 
 
 > > > > > Restore
