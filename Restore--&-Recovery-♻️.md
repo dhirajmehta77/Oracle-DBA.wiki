@@ -35,13 +35,13 @@ total 10500
 -rw-r-----. 1 oracle oinstall     2048 Jun 11 06:26 orapwprod
 -rw-r-----. 1 oracle oinstall 10698752 Sep 11 15:26 snapcf_prod.f
 -rw-r-----. 1 oracle oinstall     3584 Sep 11 14:48 spfileprod.ora
-[oracle@localhost dbs]$ rm spfileprod.ora***<pre>
+[oracle@localhost dbs]$ rm spfileprod.ora
 
 
 > Restore
 
 
-<pre>***[oracle@localhost ~]$ . oraenv
+[oracle@localhost ~]$ . oraenv
 ORACLE_SID = [oracle] ? prod
 The Oracle base has been set to /u01/app/oracle
 [oracle@localhost ~]$ rman target/
@@ -77,18 +77,7 @@ channel ORA_DISK_1: SID=38 device type=DISK
 
 channel ORA_DISK_1: restoring spfile from AUTOBACKUP /u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_11/o1_mf_s_1211554188_nd551nh6_.bkp
 channel ORA_DISK_1: SPFILE restore from AUTOBACKUP complete
-Finished restore at 11-SEP-25<pre>***
-
-
-
-
-
-
-
-
-
-
-
+Finished restore at 11-SEP-25
 
 
 # How to restore control file 
@@ -98,7 +87,7 @@ you must have backup of control file and if you already have control file then r
 > command 
 
 
-<pre>***[oracle@localhost ~]$ cd /u01/app/oracle/oradata/PROD/
+[oracle@localhost ~]$ cd /u01/app/oracle/oradata/PROD/
 [oracle@localhost PROD]$ ll
 total 4920980
 -rw-r-----. 1 oracle oinstall   10698752 Sep 11 16:08 control01.ctl
@@ -130,14 +119,14 @@ drwxr-x---. 4 oracle oinstall       42 Sep 11 14:49 backupset
 -rw-r-----. 1 oracle oinstall 10698752 Sep 11 16:08 control02.ctl
 drwxr-x---. 2 oracle oinstall        6 Jun 11 06:25 onlinelog
 [oracle@localhost PROD]$ rm control02.ctl
-[oracle@localhost PROD]$ <pre>***
+[oracle@localhost PROD]$ 
 
 
 
 > Restore
 
 
-<pre>***[oracle@localhost ~]$ . oraenv
+[oracle@localhost ~]$ . oraenv
 ORACLE_SID = [oracle] ? prod
 The Oracle base has been set to /u01/app/oracle
 [oracle@localhost ~]$ rman target/
@@ -260,14 +249,14 @@ RMAN> alter database open resetlogs;
 
 Statement processed
 
-RMAN> <pre>***
+RMAN> 
 
 
 # How to restore Data file file
 
 
 you must have backup of data file and if you already have data file then remove it first
-> > > > > > command 
+> command 
 
 
 
@@ -291,11 +280,11 @@ total 4920980
 -rw-r-----. 1 oracle oinstall    5251072 Sep 11 17:49 users01.dbf
 -rw-r-----. 1 oracle oinstall  209723392 Sep 11 17:49 zudio01.dbf
 -rw-r-----. 1 oracle oinstall   20979712 Sep 11 17:49 zudio02.dbf
-[oracle@localhost PROD]$ rm -fr *.dbf<pre>***
+[oracle@localhost PROD]$ rm -fr *.dbf
 
 
 
-> > > > > Restore
+> Restore
 
 
 
@@ -357,7 +346,7 @@ Finished recover at 11-SEP-25
 
 RMAN> alter database open;
 
-Statement processed<pre>***
+Statement processed
 
 
 # How to restore database from one server to another server
@@ -369,7 +358,7 @@ Statement processed<pre>***
 > scp password file
 
 
-<pre>***RMAN> backup database plus archivelog;
+RMAN> backup database plus archivelog;
 
 
 Starting backup at 13-SEP-25
