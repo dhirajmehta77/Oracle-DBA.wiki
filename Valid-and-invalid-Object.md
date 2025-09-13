@@ -11,7 +11,7 @@
 
 # How to check if an object is valid or invalid
 
-SQL> select count(*) from dba_tablespaces;
+<pre>***SQL> select count(*) from dba_tablespaces;
 
   COUNT(*)
 
@@ -215,7 +215,7 @@ OWNER		     OBJECT_NAME	  STATUS
 -------------------- -------------------- -------
 SCOTT		     EMP_D		  VALID
 
-SQL> 
+SQL>***</pre>
 
 
 
@@ -224,9 +224,9 @@ SQL>
 
 
 
-       ||||| TAB 2 |||||
+> TAB 2
 
-SQL> show user
+<pre>***SQL> show user
 USER is "SCOTT"
 SQL> set line 200 pages 200
 SQL> /
@@ -327,5 +327,5 @@ SQL>
 # How to fix (make valid) invalid objects
 
 run this command 
-SQL> @?/rdbms/admin/utlrp.sql
+SQL> @?/rdbms/admin/utlrp.sql***</pre>
 
