@@ -287,8 +287,7 @@ total 4920980
 > Restore
 
 
-
-<pre>***RMAN> shutdown immediate
+RMAN> shutdown immediate
 
 database closed
 database dismounted
@@ -352,7 +351,7 @@ Statement processed
 # How to restore database from one server to another server
 
 
-> > > > > server - 1
+> > server - 1
 > first of all we take backup database plus archivelog
 > copy autobackup and backupset in shared folder
 > scp password file
