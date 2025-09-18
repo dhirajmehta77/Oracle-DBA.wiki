@@ -522,7 +522,7 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25***</pre>
 
 
 > full backup
-<pre>***</pre>
+
 
 > TAB - 1
 
