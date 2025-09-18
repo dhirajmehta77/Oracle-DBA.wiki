@@ -509,14 +509,14 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25***</pre>
 
 1. expdp (Export Data Pump)
 
-> Used to export (take out) data from an Oracle database.
-> The exported data is stored in a dump file (.dmp) and details in a log file (.log).
-> Commonly used for logical backups or moving data to another database.
+Used to export (take out) data from an Oracle database.
+The exported data is stored in a dump file (.dmp) and details in a log file (.log).
+Commonly used for logical backups or moving data to another database.
 
 2. impdp (Import Data Pump)
 
-> Used to import (bring in) data into the Oracle database.
-> Reads from the dump file created by expdp and loads it into the database.
+Used to import (bring in) data into the Oracle database.
+Reads from the dump file created by expdp and loads it into the database.
 
 
 
