@@ -347,138 +347,537 @@ RMAN> alter database open;
 Statement processed***</pre>
 
 
+
+
+
+
+
+
+
+
 # How to restore database from one server to another server
 
 
-> > server - 1
-> first of all we take backup database plus archivelog
-> copy autobackup and backupset in shared folder
-> scp password file
+> server - 1
+>> first of all we take backup database plus archivelog
+>> copy autobackup and backupset in shared folder
+>> scp password file
+
+> TAB - 1
+
+<pre>***[oracle@localhost ~]$ . oraenv
+ORACLE_SID = [oracle] ? prod
+The Oracle base has been set to /u01/app/oracle
+[oracle@localhost ~]$ sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Sep 22 16:18:35 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+Connected to an idle instance.
+
+SQL> startup
+ORACLE instance started.
+
+Total System Global Area 1543500144 bytes
+Fixed Size		    8896880 bytes
+Variable Size		  905969664 bytes
+Database Buffers	  620756992 bytes
+Redo Buffers		    7876608 bytes
+Database mounted.
+Database opened.
+SQL> !rman target/
+
+Recovery Manager: Release 19.0.0.0.0 - Production on Mon Sep 22 16:34:34 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: PROD (DBID=624269432)
+
+RMAN> list backup;
+
+using target database control file instead of recovery catalog
+specification does not match any backup in the repository
+
+RMAN> backup database plus archivelog;
 
 
-<pre>***RMAN> backup database plus archivelog;
-
-
-Starting backup at 13-SEP-25
+Starting backup at 22-SEP-25
 current log archived
-using channel ORA_DISK_1
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=99 device type=DISK
 channel ORA_DISK_1: starting archived log backup set
 channel ORA_DISK_1: specifying archived log(s) in backup set
-input archived log thread=1 sequence=65 RECID=61 STAMP=1211218902
-input archived log thread=1 sequence=66 RECID=62 STAMP=1211220847
-input archived log thread=1 sequence=67 RECID=63 STAMP=1211267015
-input archived log thread=1 sequence=68 RECID=64 STAMP=1211437584
-input archived log thread=1 sequence=69 RECID=76 STAMP=1211564820
-input archived log thread=1 sequence=70 RECID=77 STAMP=1211564821
-input archived log thread=1 sequence=71 RECID=74 STAMP=1211564820
-input archived log thread=1 sequence=72 RECID=75 STAMP=1211564820
-channel ORA_DISK_1: starting piece 1 at 13-SEP-25
-channel ORA_DISK_1: finished piece 1 at 13-SEP-25
-piece handle=/u01/app/oracle/fast_recovery_area/PROD/backupset/2025_09_13/o1_mf_annnn_TAG20250913T055851_nd9gp451_.bkp tag=TAG20250913T055851 comment=NONE
-channel ORA_DISK_1: backup set complete, elapsed time: 00:00:01
-channel ORA_DISK_1: starting archived log backup set
-channel ORA_DISK_1: specifying archived log(s) in backup set
-input archived log thread=1 sequence=1 RECID=78 STAMP=1211694824
-input archived log thread=1 sequence=2 RECID=79 STAMP=1211695131
-channel ORA_DISK_1: starting piece 1 at 13-SEP-25
-channel ORA_DISK_1: finished piece 1 at 13-SEP-25
-piece handle=/u01/app/oracle/fast_recovery_area/PROD/backupset/2025_09_13/o1_mf_annnn_TAG20250913T055851_nd9gp5bq_.bkp tag=TAG20250913T055851 comment=NONE
-channel ORA_DISK_1: backup set complete, elapsed time: 00:00:01
-Finished backup at 13-SEP-25
+input archived log thread=1 sequence=5 RECID=1 STAMP=1212476411
+input archived log thread=1 sequence=6 RECID=2 STAMP=1212504174
+input archived log thread=1 sequence=7 RECID=3 STAMP=1212505059
+input archived log thread=1 sequence=8 RECID=4 STAMP=1212509946
+input archived log thread=1 sequence=9 RECID=5 STAMP=1212510931
+channel ORA_DISK_1: starting piece 1 at 22-SEP-25
+channel ORA_DISK_1: finished piece 1 at 22-SEP-25
+piece handle=/u01/app/oracle/fast_recovery_area/PROD/backupset/2025_09_22/o1_mf_annnn_TAG20250922T163532_nf2ccwk7_.bkp tag=TAG20250922T163532 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:03
+Finished backup at 22-SEP-25
 
-Starting backup at 13-SEP-25
+Starting backup at 22-SEP-25
 using channel ORA_DISK_1
 channel ORA_DISK_1: starting full datafile backup set
 channel ORA_DISK_1: specifying datafile(s) in backup set
-input datafile file number=00011 name=/u01/app/oracle/oradata/PROD/undotbs001.df
-input datafile file number=00012 name=/u01/app/oracle/oradata/PROD/undotbs001.dbf
 input datafile file number=00001 name=/u01/app/oracle/oradata/PROD/system01.dbf
 input datafile file number=00003 name=/u01/app/oracle/oradata/PROD/sysaux01.dbf
 input datafile file number=00004 name=/u01/app/oracle/oradata/PROD/undotbs01.dbf
-input datafile file number=00009 name=/u01/app/oracle/oradata/PROD/zudio01.dbf
-input datafile file number=00010 name=/u01/app/oracle/oradata/PROD/zudio02.dbf
-input datafile file number=00002 name=/u01/app/oracle/oradata/PROD/moon001.dbf
-input datafile file number=00005 name=/u01/app/oracle/oradata/PROD/moon01.dbf
-input datafile file number=00008 name=/u01/app/oracle/oradata/PROD/danav01.dbf
 input datafile file number=00007 name=/u01/app/oracle/oradata/PROD/users01.dbf
-channel ORA_DISK_1: starting piece 1 at 13-SEP-25
-channel ORA_DISK_1: finished piece 1 at 13-SEP-25
-piece handle=/u01/app/oracle/fast_recovery_area/PROD/backupset/2025_09_13/o1_mf_nnndf_TAG20250913T055854_nd9gp77y_.bkp tag=TAG20250913T055854 comment=NONE
-channel ORA_DISK_1: backup set complete, elapsed time: 00:00:16
-Finished backup at 13-SEP-25
+channel ORA_DISK_1: starting piece 1 at 22-SEP-25
+channel ORA_DISK_1: finished piece 1 at 22-SEP-25
+piece handle=/u01/app/oracle/fast_recovery_area/PROD/backupset/2025_09_22/o1_mf_nnndf_TAG20250922T163535_nf2cd05v_.bkp tag=TAG20250922T163535 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:15
+Finished backup at 22-SEP-25
 
-Starting backup at 13-SEP-25
+Starting backup at 22-SEP-25
 current log archived
 using channel ORA_DISK_1
 channel ORA_DISK_1: starting archived log backup set
 channel ORA_DISK_1: specifying archived log(s) in backup set
-input archived log thread=1 sequence=3 RECID=80 STAMP=1211695150
-channel ORA_DISK_1: starting piece 1 at 13-SEP-25
-channel ORA_DISK_1: finished piece 1 at 13-SEP-25
-piece handle=/u01/app/oracle/fast_recovery_area/PROD/backupset/2025_09_13/o1_mf_annnn_TAG20250913T055910_nd9gppof_.bkp tag=TAG20250913T055910 comment=NONE
+input archived log thread=1 sequence=10 RECID=6 STAMP=1212510951
+channel ORA_DISK_1: starting piece 1 at 22-SEP-25
+channel ORA_DISK_1: finished piece 1 at 22-SEP-25
+piece handle=/u01/app/oracle/fast_recovery_area/PROD/backupset/2025_09_22/o1_mf_annnn_TAG20250922T163551_nf2cdht0_.bkp tag=TAG20250922T163551 comment=NONE
 channel ORA_DISK_1: backup set complete, elapsed time: 00:00:01
-Finished backup at 13-SEP-25
+Finished backup at 22-SEP-25
 
-Starting Control File and SPFILE Autobackup at 13-SEP-25
-piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_13/o1_mf_s_1211695151_nd9gprb8_.bkp comment=NONE
-Finished Control File and SPFILE Autobackup at 13-SEP-25***</pre>
+Starting Control File and SPFILE Autobackup at 22-SEP-25
+piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_22/o1_mf_s_1212510953_nf2cdkf3_.bkp comment=NONE
+Finished Control File and SPFILE Autobackup at 22-SEP-25***</pre>
 
-|||||  TAB -2 |||||
+RMAN> 
 
+> TAB - 2
 
-
-<pre>***[oracle@localhost ~]$ su - root
+<pre>***[oracle@localhost ~]$ su root
 Password: 
-Last login: Mon Aug 18 17:52:27 IST 2025 on pts/1
-ABRT has detected 1 problem(s). For more info run: abrt-cli list --since 1755519747
-[root@localhost ~]# df -h
+[root@localhost oracle]# cd /u01/app/oracle/fast_recovery_area/PROD
+[root@localhost PROD]# ll
+total 10352
+drwxr-x---. 5 oracle oracle       60 Sep 22 07:00 archivelog
+drwxrwx---. 3 oracle oracle       24 Sep 22 16:35 autobackup
+drwxrwx---. 3 oracle oracle       24 Sep 22 16:35 backupset
+-rw-r-----. 1 oracle oracle 10600448 Sep 22 16:36 control02.ctl
+drwxr-x---. 2 oracle oracle       33 Sep 20 09:25 controlfile
+drwxr-x---. 2 oracle oracle       93 Sep 20 09:25 onlinelog
+[root@localhost PROD]# df -h
 Filesystem           Size  Used Avail Use% Mounted on
 devtmpfs             1.8G     0  1.8G   0% /dev
 tmpfs                1.8G  880M  944M  49% /dev/shm
 tmpfs                1.8G  9.5M  1.8G   1% /run
 tmpfs                1.8G     0  1.8G   0% /sys/fs/cgroup
-/dev/mapper/ol-root   38G   25G   13G  67% /
+/dev/mapper/ol-root   46G   27G   19G  60% /
 /dev/sda1           1014M  235M  780M  24% /boot
-/dev/mapper/ol-home   19G   41M   19G   1% /home
-software             141G   46G   96G  33% /media/sf_software
-tmpfs                365M   24K  365M   1% /run/user/54321
+software             141G   93G   48G  66% /media/sf_software
+tmpfs                365M   28K  365M   1% /run/user/1000
 /dev/sr0              59M   59M     0 100% /run/media/oracle/VBox_GAs_7.1.12
-tmpfs                365M     0  365M   0% /run/user/0
-[root@localhost ~]# cd /u01/app/oracle/fast_recovery_area/PROD/
-[root@localhost PROD]# ll
-total 10448
-drwxr-x---. 7 oracle oinstall       96 Sep 13 05:53 archivelog
-drwxr-x---. 5 oracle oinstall       60 Sep 13 05:59 autobackup
-drwxr-x---. 5 oracle oinstall       60 Sep 13 05:58 backupset
--rw-r-----. 1 oracle oinstall 10698752 Sep 13 06:03 control02.ctl
-drwxr-x---. 2 oracle oinstall        6 Jun 11 06:25 onlinelog
-[root@localhost PROD]# cd autobackup
-[root@localhost autobackup]# ll
-total 0
-drwxr-x---. 2 oracle oinstall  6 Sep 13 05:58 2025_09_10
-drwxr-x---. 2 oracle oinstall  6 Sep 13 05:58 2025_09_11
-drwxr-x---. 2 oracle oinstall 46 Sep 13 05:59 2025_09_13
-[root@localhost autobackup]# cd 2025_09_13
-[root@localhost 2025_09_13]# ll
-total 10560
--rw-r-----. 1 oracle oinstall 10813440 Sep 13 05:59 o1_mf_s_1211695151_nd9gprb8_.bkp
-[root@localhost 2025_09_13]# cd ..
-[root@localhost autobackup]# cd ..
-[root@localhost PROD]# ll
-total 10448
-drwxr-x---. 7 oracle oinstall       96 Sep 13 05:53 archivelog
-drwxr-x---. 5 oracle oinstall       60 Sep 13 05:59 autobackup
-drwxr-x---. 5 oracle oinstall       60 Sep 13 05:58 backupset
--rw-r-----. 1 oracle oinstall 10698752 Sep 13 06:06 control02.ctl
-drwxr-x---. 2 oracle oinstall        6 Jun 11 06:25 onlinelog
 [root@localhost PROD]# cp -r autobackup /media/sf_software
-[root@localhost PROD]# cp -rbackupset /media/sf_software
+[root@localhost PROD]# cp -r backupset /media/sf_software
 [root@localhost PROD]# cd /media/sf_software
 [root@localhost sf_software]# ll
 total 2987996
-drwxrwx---. 1 root vboxsf          0 Sep 13 06:07 autobackup
-drwxrwx---. 1 root vboxsf          0 Sep 13 06:08 backupset
+drwxrwx---. 1 root vboxsf          0 Sep 22 16:39 autobackup
+drwxrwx---. 1 root vboxsf          0 Sep 22 16:40 backupset
 -rwxrwx---. 1 root vboxsf 3059705302 Jun  8 22:39 LINUX.X64_193000_db_home.zip***</pre>
+
+> Server - 2 
+
+
+> TAB -  1 
+
+<pre>***[oracle@localhost ~]$ su root
+Password: 
+[root@localhost oracle]# df -h
+Filesystem           Size  Used Avail Use% Mounted on
+devtmpfs             1.8G     0  1.8G   0% /dev
+tmpfs                1.8G  848M  976M  47% /dev/shm
+tmpfs                1.8G  9.5M  1.8G   1% /run
+tmpfs                1.8G     0  1.8G   0% /sys/fs/cgroup
+/dev/mapper/ol-root   38G   31G  7.0G  82% /
+/dev/mapper/ol-home   19G   41M   19G   1% /home
+/dev/sda1           1014M  235M  780M  24% /boot
+software             141G   96G   46G  68% /media/sf_software
+tmpfs                365M   32K  365M   1% /run/user/1000
+[root@localhost oracle]# cd /media/sf_software
+[root@localhost sf_software]# ll
+total 2987996
+drwxrwx---. 1 root vboxsf          0 Sep 22 16:44 autobackup
+drwxrwx---. 1 root vboxsf          0 Sep 22 16:44 backupset
+-rwxrwx---. 1 root vboxsf 3059705302 Jun  8 22:39 LINUX.X64_193000_db_home.zip
+[root@localhost sf_software]# mkdir /u03
+[root@localhost sf_software]# cp -r autobackup /u03
+[root@localhost sf_software]# cp -r backupset /u03
+[root@localhost sf_software]# chown -R oracle:oinstall /u03
+[root@localhost sf_software]# chmod -R 775 /u03
+[[oracle@localhost ~]$ su root
+Password: 
+[root@localhost oracle]# df -h
+Filesystem           Size  Used Avail Use% Mounted on
+devtmpfs             1.8G     0  1.8G   0% /dev
+tmpfs                1.8G  848M  976M  47% /dev/shm
+tmpfs                1.8G  9.5M  1.8G   1% /run
+tmpfs                1.8G     0  1.8G   0% /sys/fs/cgroup
+/dev/mapper/ol-root   38G   31G  7.0G  82% /
+/dev/mapper/ol-home   19G   41M   19G   1% /home
+/dev/sda1           1014M  235M  780M  24% /boot
+software             141G   96G   46G  68% /media/sf_software
+tmpfs                365M   32K  365M   1% /run/user/1000
+[root@localhost oracle]# cd /media/sf_software
+[root@localhost sf_software]# ll
+total 2987996
+drwxrwx---. 1 root vboxsf          0 Sep 22 16:44 autobackup
+drwxrwx---. 1 root vboxsf          0 Sep 22 16:44 backupset
+-rwxrwx---. 1 root vboxsf 3059705302 Jun  8 22:39 LINUX.X64_193000_db_home.zip
+[root@localhost sf_software]# mkdir /u03
+[root@localhost sf_software]# cp -r autobackup /u03
+[root@localhost sf_software]# cp -r backupset /u03
+[root@localhost sf_software]# chown -R oracle:oinstall /u03
+[root@localhost sf_software]# chmod -R 775 /u03
+[[oracle@localhost ~]$ su root
+Password: 
+[root@localhost oracle]# df -h
+Filesystem           Size  Used Avail Use% Mounted on
+devtmpfs             1.8G     0  1.8G   0% /dev
+tmpfs                1.8G  848M  976M  47% /dev/shm
+tmpfs                1.8G  9.5M  1.8G   1% /run
+tmpfs                1.8G     0  1.8G   0% /sys/fs/cgroup
+/dev/mapper/ol-root   38G   31G  7.0G  82% /
+/dev/mapper/ol-home   19G   41M   19G   1% /home
+/dev/sda1           1014M  235M  780M  24% /boot
+software             141G   96G   46G  68% /media/sf_software
+tmpfs                365M   32K  365M   1% /run/user/1000
+[root@localhost oracle]# cd /media/sf_software
+[root@localhost sf_software]# ll
+total 2987996
+drwxrwx---. 1 root vboxsf          0 Sep 22 16:44 autobackup
+drwxrwx---. 1 root vboxsf          0 Sep 22 16:44 backupset
+-rwxrwx---. 1 root vboxsf 3059705302 Jun  8 22:39 LINUX.X64_193000_db_home.zip
+[root@localhost sf_software]# mkdir /u03
+[root@localhost sf_software]# cp -r autobackup /u03
+[root@localhost sf_software]# cp -r backupset /u03
+[root@localhost sf_software]# chown -R oracle:oinstall /u03
+[root@localhost sf_software]# chmod -R 775 /u03
+[oracle@localhost ~]$ cd /u03
+[oracle@localhost u03]$ ll
+total 0
+drwxrwxr-x. 3 oracle oinstall 24 Sep 22 16:51 autobackup
+drwxrwxr-x. 3 oracle oinstall 24 Sep 22 16:51 backupset
+[oracle@localhost u03]$ vi /etc/oratab
+[oracle@localhost u03]$ cd ..
+[oracle@localhost /]$ . oraenv
+ORACLE_SID = [oracle] ? prod
+The Oracle base has been set to /u01/app/oracle
+[oracle@localhost /]$ sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Sep 22 17:16:56 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+Connected to an idle instance.
+
+SQL> !rman target/
+
+Recovery Manager: Release 19.0.0.0.0 - Production on Mon Sep 22 17:18:38 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database (not started)
+
+RMAN> startup nomount
+
+startup failed: ORA-01078: failure in processing system parameters
+LRM-00109: could not open parameter file '/u01/app/oracle/product/19.0.0/dbhome_1/dbs/initprod.ora'
+
+starting Oracle instance without parameter file for retrieval of spfile
+Oracle instance started
+
+Total System Global Area    1073737800 bytes
+
+Fixed Size                     8904776 bytes
+Variable Size                276824064 bytes
+Database Buffers             784334848 bytes
+Redo Buffers                   3674112 bytes
+RMAN> restore spfile from '/u03/autobackup/2025_09_22/o1_mf_s_1212510953_nf2cdkf3_.bkp';
+
+Starting restore at 22-SEP-25
+using channel ORA_DISK_1
+
+channel ORA_DISK_1: restoring spfile from AUTOBACKUP /u03/autobackup/2025_09_22/o1_mf_s_1212510953_nf2cdkf3_.bkp
+channel ORA_DISK_1: SPFILE restore from AUTOBACKUP complete
+Finished restore at 22-SEP-25***</pre>
+
+
+<pre>***RMAN> shutdown immediate
+
+Oracle instance shut down
+
+RMAN> startup nomount
+
+connected to target database (not started)
+Oracle instance started
+
+Total System Global Area    1543500144 bytes
+
+Fixed Size                     8896880 bytes
+Variable Size                905969664 bytes
+Database Buffers             620756992 bytes
+Redo Buffers                   7876608 bytes
+
+RMAN> restore controlfile from '/u03/autobackup/2025_09_22/o1_mf_s_1212510953_nf2cdkf3_.bkp';
+
+Starting restore at 22-SEP-25
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=38 device type=DISK
+
+channel ORA_DISK_1: restoring control file
+channel ORA_DISK_1: restore complete, elapsed time: 00:00:01
+output file name=/u01/app/oracle/oradata/PROD/control01.ctl
+output file name=/u01/app/oracle/fast_recovery_area/PROD/control02.ctl
+Finished restore at 22-SEP-25
+
+RMAN> alter database mount;
+
+released channel: ORA_DISK_1
+Statement processed
+
+RMAN> catalog start with '/u03';
+
+Starting implicit crosscheck backup at 22-SEP-25
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=38 device type=DISK
+Crosschecked 3 objects
+Finished implicit crosscheck backup at 22-SEP-25
+
+Starting implicit crosscheck copy at 22-SEP-25
+using channel ORA_DISK_1
+Finished implicit crosscheck copy at 22-SEP-25
+
+searching for all files in the recovery area
+cataloging files...
+cataloging done
+
+List of Cataloged Files
+=======================
+File Name: /u01/app/oracle/fast_recovery_area/PROD/archivelog/2025_09_20/o1_mf_1_5_ndw2plvp_.arc
+File Name: /u01/app/oracle/fast_recovery_area/PROD/archivelog/2025_09_22/o1_mf_1_6_nf2f3k8s_.arc
+
+searching for all files that match the pattern /u03
+
+List of Files Unknown to the Database
+=====================================
+File Name: /u03/autobackup/2025_09_22/o1_mf_s_1212510953_nf2cdkf3_.bkp
+File Name: /u03/backupset/2025_09_22/o1_mf_annnn_TAG20250922T163532_nf2ccwk7_.bkp
+File Name: /u03/backupset/2025_09_22/o1_mf_annnn_TAG20250922T163551_nf2cdht0_.bkp
+File Name: /u03/backupset/2025_09_22/o1_mf_nnndf_TAG20250922T163535_nf2cd05v_.bkp
+
+Do you really want to catalog the above files (enter YES or NO)? yes
+cataloging files...
+cataloging done
+
+List of Cataloged Files
+=======================
+File Name: /u03/autobackup/2025_09_22/o1_mf_s_1212510953_nf2cdkf3_.bkp
+File Name: /u03/backupset/2025_09_22/o1_mf_annnn_TAG20250922T163532_nf2ccwk7_.bkp
+File Name: /u03/backupset/2025_09_22/o1_mf_annnn_TAG20250922T163551_nf2cdht0_.bkp
+File Name: /u03/backupset/2025_09_22/o1_mf_nnndf_TAG20250922T163535_nf2cd05v_.bkp
+
+RMAN> restore database;
+
+Starting restore at 22-SEP-25
+using channel ORA_DISK_1
+
+channel ORA_DISK_1: starting datafile backup set restore
+channel ORA_DISK_1: specifying datafile(s) to restore from backup set
+channel ORA_DISK_1: restoring datafile 00001 to /u01/app/oracle/oradata/PROD/system01.dbf
+channel ORA_DISK_1: restoring datafile 00003 to /u01/app/oracle/oradata/PROD/sysaux01.dbf
+channel ORA_DISK_1: restoring datafile 00004 to /u01/app/oracle/oradata/PROD/undotbs01.dbf
+channel ORA_DISK_1: restoring datafile 00007 to /u01/app/oracle/oradata/PROD/users01.dbf
+channel ORA_DISK_1: reading from backup piece /u03/backupset/2025_09_22/o1_mf_nnndf_TAG20250922T163535_nf2cd05v_.bkp
+channel ORA_DISK_1: piece handle=/u03/backupset/2025_09_22/o1_mf_nnndf_TAG20250922T163535_nf2cd05v_.bkp tag=TAG20250922T163535
+channel ORA_DISK_1: restored backup piece 1
+channel ORA_DISK_1: restore complete, elapsed time: 00:00:25
+Finished restore at 22-SEP-25
+
+RMAN> recover database;
+
+Starting recover at 22-SEP-25
+using channel ORA_DISK_1
+
+starting media recovery
+
+channel ORA_DISK_1: starting archived log restore to default destination
+channel ORA_DISK_1: restoring archived log
+archived log thread=1 sequence=10
+channel ORA_DISK_1: reading from backup piece /u03/backupset/2025_09_22/o1_mf_annnn_TAG20250922T163551_nf2cdht0_.bkp
+channel ORA_DISK_1: piece handle=/u03/backupset/2025_09_22/o1_mf_annnn_TAG20250922T163551_nf2cdht0_.bkp tag=TAG20250922T163551
+channel ORA_DISK_1: restored backup piece 1
+channel ORA_DISK_1: restore complete, elapsed time: 00:00:01
+archived log file name=/u01/app/oracle/fast_recovery_area/PROD/archivelog/2025_09_22/o1_mf_1_10_nf2h36ps_.arc thread=1 sequence=10
+channel default: deleting archived log(s)
+archived log file name=/u01/app/oracle/fast_recovery_area/PROD/archivelog/2025_09_22/o1_mf_1_10_nf2h36ps_.arc RECID=7 STAMP=1212514750
+unable to find archived log
+archived log thread=1 sequence=11
+RMAN-00571: ===========================================================
+RMAN-00569: =============== ERROR MESSAGE STACK FOLLOWS ===============
+RMAN-00571: ===========================================================
+RMAN-03002: failure of recover command at 09/22/2025 17:39:12
+RMAN-06054: media recovery requesting unknown archived log for thread 1 with sequence 11 and starting SCN of 2446246
+
+RMAN> alter database open resetlogs;
+
+Statement processed
+
+RMAN> exit
+
+
+Recovery Manager complete.
+SQL> exit
+Disconnected
+[oracle@localhost /]$ sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Sep 22 17:43:41 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
+
+SQL> select name,open_mode from v$database;
+
+NAME	  OPEN_MODE
+--------- --------------------
+PROD	  READ WRITE
+
+SQL> select name from v$datafile;
+
+NAME
+--------------------------------------------------------------------------------
+/u01/app/oracle/oradata/PROD/system01.dbf
+/u01/app/oracle/oradata/PROD/sysaux01.dbf
+/u01/app/oracle/oradata/PROD/undotbs01.dbf
+/u01/app/oracle/oradata/PROD/users01.dbf
+
+SQL> show parameter spfile;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+spfile				     string	 /u01/app/oracle/product/19.0.0
+						 /dbhome_1/dbs/spfileprod.ora
+SQL> show parameter control_file;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+control_file_record_keep_time	     integer	 7
+control_files			     string	 /u01/app/oracle/oradata/PROD/c
+						 ontrol01.ctl, /u01/app/oracle/
+						 fast_recovery_area/PROD/contro
+						 l02.ctl
+SQL> select group#,member from v$logfile;
+
+    GROUP#
+----------
+MEMBER
+--------------------------------------------------------------------------------
+	 3
+/u01/app/oracle/oradata/PROD/redo03.log
+
+	 2
+/u01/app/oracle/oradata/PROD/redo02.log
+
+	 1
+/u01/app/oracle/oradata/PROD/redo01.log
+
+
+SQL>***</pre>
+
+
+> TAB - 2 
+
+
+<pre>***[oracle@localhost /]$ . oraenv
+ORACLE_SID = [oracle] ? prod
+The Oracle base has been set to /u01/app/oracle
+[oracle@localhost /]$ sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Sep 22 17:28:07 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
+
+SQL> create pfile from spfile;
+
+File created.
+
+SQL> !
+[oracle@localhost /]$ cd /u01/app/oracle/product/19.0.0/dbhome_1/dbs
+[oracle@localhost dbs]$ ll
+total 10384
+-rw-rw----. 1 oracle oracle       1544 Sep 22 17:18 hc_moon.dat
+-rw-rw----. 1 oracle oracle       1544 Sep 22 17:19 hc_prod.dat
+-rwxr-xr-x. 1 oracle oinstall     3079 May 14  2015 init.ora
+-rw-rw-r--. 1 oracle oracle       1094 Sep 22 17:28 initprod.ora
+-rw-r-----. 1 oracle oracle         24 Jul 17 20:46 lkMOON
+-rw-r-----. 1 oracle oracle       2048 Jul 17 20:48 orapwmoon
+-rw-rw----. 1 oracle oracle   10600448 Sep 13 08:08 snapcf_moon.f
+-rw-rw----. 1 oracle oracle       3584 Sep 22 17:07 spfilemoon.ora
+-rw-rw----. 1 oracle oracle       3584 Sep 22 17:23 spfileprod.ora
+[oracle@localhost dbs]$ cat initprod.ora
+prod.__data_transfer_cache_size=0
+prod.__db_cache_size=570425344
+prod.__inmemory_ext_roarea=0
+prod.__inmemory_ext_rwarea=0
+prod.__java_pool_size=16777216
+prod.__large_pool_size=16777216
+prod.__oracle_base='/u01/app/oracle'#ORACLE_BASE set from environment
+prod.__pga_aggregate_target=620756992
+prod.__sga_target=922746880
+prod.__shared_io_pool_size=50331648
+prod.__shared_pool_size=251658240
+prod.__streams_pool_size=0
+prod.__unified_pga_pool_size=0
+*.audit_file_dest='/u01/app/oracle/admin/prod/adump'
+*.audit_trail='db'
+*.compatible='19.0.0'
+*.control_files='/u01/app/oracle/oradata/PROD/control01.ctl','/u01/app/oracle/fast_recovery_area/PROD/control02.ctl'
+*.db_block_size=8192
+*.db_name='prod'
+*.db_recovery_file_dest='/u01/app/oracle/fast_recovery_area'
+*.db_recovery_file_dest_size=8256m
+*.diagnostic_dest='/u01/app/oracle'
+*.dispatchers='(PROTOCOL=TCP) (SERVICE=prodXDB)'
+*.log_archive_format='%t_%s_%r.dbf'
+*.memory_target=1457m
+*.nls_language='AMERICAN'
+*.nls_territory='AMERICA'
+*.open_cursors=300
+*.processes=300
+*.remote_login_passwordfile='EXCLUSIVE'
+*.undo_tablespace='UNDOTBS1'
+[oracle@localhost dbs]$ mkdir -p /u01/app/oracle/admin/prod/adump /u01/app/oracle/oradata/PROD /u01/app/oracle/fast_recovery_area/PROD***</pre>
+
+
+
+
+
+
+
+
 
 
 # How to create clone database 
