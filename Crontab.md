@@ -173,11 +173,11 @@ BS Key  Size       Device Type Elapsed Time Completion Time
 RMAN></pre>
 
 > we use / to run script file daily 
-<pre>***/30 07 * * * /u03/rmanbackup.sh > /u03/output.log***</pre>
+<pre>/30 07 * * * /u03/rmanbackup.sh > /u03/output.log</pre>
 
 # Logical backup through crontab
 
-<pre>***[oracle@localhost ~]$ mkdir -p /u03/expdp_bkp
+<pre>[oracle@localhost ~]$ mkdir -p /u03/expdp_bkp
 [oracle@localhost ~]$ cd /u03
 [oracle@localhost u03]$ ll
 total 12
@@ -276,7 +276,7 @@ total 444
 -rw-rw-r--. 1 oracle oracle    437 Oct 18 17:23 export.log
 -rw-r--r--. 1 oracle oracle    465 Oct 18 17:23 output.log
 -rw-rw----. 1 oracle oracle 442368 Oct 18 17:13 schema_scott.dmp
--rwxrwxr-x. 1 oracle oracle    192 Oct 18 17:12 schema_scott.sh***</pre>
+-rwxrwxr-x. 1 oracle oracle    192 Oct 18 17:12 schema_scott.sh</pre>
 
 
 
