@@ -68,13 +68,13 @@ level 1
 
 
 
-<pre>***SQL> archive log list;
+<pre>SQL> archive log list;
 Database log mode	       Archive Mode
 Automatic archival	       Enabled
 Archive destination	       USE_DB_RECOVERY_FILE_DEST
 Oldest online log sequence     66
 Next log sequence to archive   69
-Current log sequence	       69***</pre>
+Current log sequence	       69</pre>
 
 
 > > If the database is in no archive mode then follow the step given below 
@@ -85,7 +85,7 @@ Current log sequence	       69***</pre>
 
 
 
-<pre>***SQL> shu immediate
+<pre>SQL> shu immediate
 Database closed.
 Database dismounted.
 ORACLE instance shut down.
@@ -112,13 +112,13 @@ Automatic archival	       Enabled
 Archive destination	       USE_DB_RECOVERY_FILE_DEST
 Oldest online log sequence     66
 Next log sequence to archive   69
-Current log sequence	       69***</pre>
+Current log sequence	       69</pre>
 
 
 
 > No archive to Archive mode 
 
-<pre>***SQL> shu immediate
+<pre>SQL> shu immediate
 ORA-01507: database not mounted
 
 
@@ -145,14 +145,14 @@ Database log mode	       No Archive Mode
 Automatic archival	       Disabled
 Archive destination	       USE_DB_RECOVERY_FILE_DEST
 Oldest online log sequence     66
-Current log sequence	       69***</pre>
+Current log sequence	       69</pre>
 
 
 
 > BACKUP DATABASE 
 
 
-<pre>***[oracle@localhost ~]$ . oraenv
+<pre>[oracle@localhost ~]$ . oraenv
 ORACLE_SID = [oracle] ? prod
 The Oracle base has been set to /u01/app/oracle
 [oracle@localhost ~]$ rman target/
@@ -204,7 +204,7 @@ Finished backup at 11-SEP-25
 
 Starting Control File and SPFILE Autobackup at 11-SEP-25
 piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_11/o1_mf_s_1211554188_nd551nh6_.bkp comment=NONE
-Finished Control File and SPFILE Autobackup at 11-SEP-25***</pre>
+Finished Control File and SPFILE Autobackup at 11-SEP-25</pre>
 
 
 
@@ -212,7 +212,7 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25***</pre>
 > Physical backup location
 
 
-<pre>***[oracle@localhost ~]$ cd /u01/app/oracle/fast_recovery_area/PROD
+<pre>[oracle@localhost ~]$ cd /u01/app/oracle/fast_recovery_area/PROD
 [oracle@localhost PROD]$ ll
 total 10456
 drwxr-x---. 31 oracle oinstall     4096 Sep 11 14:16 archivelog
@@ -245,14 +245,14 @@ drwxr-x---. 2 oracle oinstall 58 Sep 11 14:49 2025_09_11
 [oracle@localhost backupset]$ cd 2025_09_11
 [oracle@localhost 2025_09_11]$ ll
 total 1293424
--rw-r-----. 1 oracle oinstall 1324466176 Sep 11 14:49 o1_mf_nnndf_TAG20250911T144922_nd550tw1_.bkp***</pre>
+-rw-r-----. 1 oracle oinstall 1324466176 Sep 11 14:49 o1_mf_nnndf_TAG20250911T144922_nd550tw1_.bkp</pre>
 
 
 
 > Backup spfile 
 
 
-<pre>***RMAN> backup spfile;
+<pre>RMAN> backup spfile;
 
 Starting backup at 11-SEP-25
 using channel ORA_DISK_1
@@ -267,7 +267,7 @@ Finished backup at 11-SEP-25
 
 Starting Control File and SPFILE Autobackup at 11-SEP-25
 piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_11/o1_mf_s_1211555329_nd5659f7_.bkp comment=NONE
-Finished Control File and SPFILE Autobackup at 11-SEP-25***</pre>
+Finished Control File and SPFILE Autobackup at 11-SEP-25</pre>
 
 
 
@@ -276,7 +276,7 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25***</pre>
 
 
 
-<pre>***RMAN> backup current controlfile;
+<pre>RMAN> backup current controlfile;
 
 Starting backup at 11-SEP-25
 using channel ORA_DISK_1
@@ -291,7 +291,7 @@ Finished backup at 11-SEP-25
 
 Starting Control File and SPFILE Autobackup at 11-SEP-25
 piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_11/o1_mf_s_1211555450_nd5692lb_.bkp comment=NONE
-Finished Control File and SPFILE Autobackup at 11-SEP-25***</pre>
+Finished Control File and SPFILE Autobackup at 11-SEP-25</pre>
 
 
 
@@ -299,7 +299,7 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25***</pre>
 
 
 
-<pre>***RMAN> backup datafile'/u01/app/oracle/oradata/PROD/moon01.dbf';
+<pre>RMAN> backup datafile'/u01/app/oracle/oradata/PROD/moon01.dbf';
 
 Starting backup at 11-SEP-25
 using channel ORA_DISK_1
@@ -314,13 +314,13 @@ Finished backup at 11-SEP-25
 
 Starting Control File and SPFILE Autobackup at 11-SEP-25
 piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_11/o1_mf_s_1211555809_nd56nb3r_.bkp comment=NONE
-Finished Control File and SPFILE Autobackup at 11-SEP-25***</pre>
+Finished Control File and SPFILE Autobackup at 11-SEP-25</pre>
 
 
 > datafile by file id 
 
 
-<pre>***RMAN> backup datafile 8;
+<pre>RMAN> backup datafile 8;
 
 Starting backup at 11-SEP-25
 using channel ORA_DISK_1
@@ -335,7 +335,7 @@ Finished backup at 11-SEP-25
 
 Starting Control File and SPFILE Autobackup at 11-SEP-25
 piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_11/o1_mf_s_1211555918_nd56qpbv_.bkp comment=NONE
-Finished Control File and SPFILE Autobackup at 11-SEP-25***</pre>
+Finished Control File and SPFILE Autobackup at 11-SEP-25</pre>
 
 
 
@@ -343,7 +343,7 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25***</pre>
 
 
 
-<pre>***RMAN> backup database plus archivelog;
+<pre>RMAN> backup database plus archivelog;
 
 
 Starting backup at 11-SEP-25
@@ -444,7 +444,7 @@ input datafile file number=00002 name=/u01/app/oracle/oradata/PROD/moon001.dbf
 input datafile file number=00005 name=/u01/app/oracle/oradata/PROD/moon01.dbf
 input datafile file number=00008 name=/u01/app/oracle/oradata/PROD/danav01.dbf
 input datafile file number=00007 name=/u01/app/oracle/oradata/PROD/users01.dbf
-channel ORA_DISK_1: starting piece 1 at 11-SEP-25***</pre>
+channel ORA_DISK_1: starting piece 1 at 11-SEP-25</pre>
 
 
 
@@ -453,7 +453,7 @@ channel ORA_DISK_1: starting piece 1 at 11-SEP-25***</pre>
 
 
 
-<pre>***RMAN> backup archivelog sequence 69;
+<pre>RMAN> backup archivelog sequence 69;
 
 Starting backup at 11-SEP-25
 using channel ORA_DISK_1
@@ -468,14 +468,14 @@ Finished backup at 11-SEP-25
 
 Starting Control File and SPFILE Autobackup at 11-SEP-25
 piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_11/o1_mf_s_1211556204_nd570nnj_.bkp comment=NONE
-Finished Control File and SPFILE Autobackup at 11-SEP-25***</pre>
+Finished Control File and SPFILE Autobackup at 11-SEP-25</pre>
 
 
 
 > Backup incremental level 0 database
 
 
-<pre>***RMAN> backup incremental level 0 database;
+<pre>RMAN> backup incremental level 0 database;
 
 Starting backup at 11-SEP-25
 using channel ORA_DISK_1
@@ -500,7 +500,7 @@ Finished backup at 11-SEP-25
 
 Starting Control File and SPFILE Autobackup at 11-SEP-25
 piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_11/o1_mf_s_1211556362_nd575m2t_.bkp comment=NONE
-Finished Control File and SPFILE Autobackup at 11-SEP-25***</pre>
+Finished Control File and SPFILE Autobackup at 11-SEP-25</pre>
 
 
 
@@ -526,7 +526,7 @@ Reads from the dump file created by expdp and loads it into the database.
 
 > TAB - 1
 
-<pre>***[oracle@localhost ~]$ . oraenv
+<pre>[oracle@localhost ~]$ . oraenv
 ORACLE_SID = [oracle] ? prod
 The Oracle base has been set to /u01/app/oracle
 [oracle@localhost ~]$ sqlplus / as sysdba
@@ -734,7 +734,7 @@ Dump file set for SYSTEM.SYS_EXPORT_FULL_01 is:
   /u02/expdp_bkp/full_prod.dmp
 Job "SYSTEM"."SYS_EXPORT_FULL_01" successfully completed at Thu Sep 18 18:11:26 2025 elapsed 0 00:04:40
 
-[root@localhost expdp_bkp]#***</pre>
+[root@localhost expdp_bkp]#</pre>
 
 
 
