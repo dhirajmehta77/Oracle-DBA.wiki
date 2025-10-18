@@ -18,7 +18,7 @@ crontab -r -----  Remove all crontab jobs
 # Physical backup through crontab 
 
 
-<pre>***[oracle@localhost ~]$ cd /u03
+<pre>[oracle@localhost ~]$ cd /u03
 [oracle@localhost u03]$ vi rmanbackup.sh
 [oracle@localhost u03]$ chmod 775 rmanbackup.sh
 [oracle@localhost u03]$ ./rmanbackup.sh
@@ -170,7 +170,7 @@ BS Key  Size       Device Type Elapsed Time Completion Time
   1    26      8658956    18-OCT-25 8658986    18-OCT-25
   1    27      8658986    18-OCT-25 8660203    18-OCT-25
 
-RMAN>***</pre>
+RMAN></pre>
 
 > we use / to run script file daily 
 <pre>***/30 07 * * * /u03/rmanbackup.sh > /u03/output.log***</pre>
