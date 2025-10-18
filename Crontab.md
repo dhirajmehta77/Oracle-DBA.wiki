@@ -6,7 +6,7 @@ we use crontab in database to scheduled task like (backups, cleanups, monitoring
 
 A crontab entry looks like this:
 
-* * * * * command
+<pre>**** * * * * command***</pre>
 Each * represents a time field:
 
 # Useful Commands
@@ -18,7 +18,7 @@ crontab -r -----  Remove all crontab jobs
 # Physical backup through crontab 
 
 
-[oracle@localhost ~]$ cd /u03
+<pre>***[oracle@localhost ~]$ cd /u03
 [oracle@localhost u03]$ vi rmanbackup.sh
 [oracle@localhost u03]$ chmod 775 rmanbackup.sh
 [oracle@localhost u03]$ ./rmanbackup.sh
@@ -170,7 +170,122 @@ BS Key  Size       Device Type Elapsed Time Completion Time
   1    26      8658956    18-OCT-25 8658986    18-OCT-25
   1    27      8658986    18-OCT-25 8660203    18-OCT-25
 
-RMAN>
+RMAN>***</pre>
+
+> we use / to run script file daily 
+<pre>***/30 07 * * * /u03/rmanbackup.sh > /u03/output.log***</pre>
+
+# Logical backup through crontab
+
+<pre>***[oracle@localhost ~]$ mkdir -p /u03/expdp_bkp
+[oracle@localhost ~]$ cd /u03
+[oracle@localhost u03]$ ll
+total 12
+drwxrwxr-x. 2 oracle oracle    6 Oct 18 17:03 expdp_bkp
+-rw-r--r--. 1 oracle oracle 4111 Oct 18 16:22 output.log
+-rwxrwxr-x. 1 oracle oracle  183 Oct 18 16:04 rmanbackup.sh
+
+
+[oracle@localhost ~]$ . oraenv
+ORACLE_SID = [oracle] ? prod
+The Oracle base has been set to /u01/app/oracle
+[oracle@localhost ~]$ sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Sat Oct 18 17:02:31 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
+
+SQL> create or replace directory sha as '/u03/expdp_bkp';
+
+Directory created.
+
+SQL> grant read,write on directory sha to system;
+
+Grant succeeded.
+
+SQL> 
+
+[oracle@localhost expdp_bkp]$ vi schema_scott.sh
+[oracle@localhost expdp_bkp]$ ll
+total 4
+-rwxrwxr-x. 1 oracle oracle 191 Oct 18 17:08 schema_scott.sh
+[oracle@localhost expdp_bkp]$ ./schema_scott.sh
+
+Export: Release 19.0.0.0.0 - Production on Sat Oct 18 17:13:04 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Connected to: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Starting "SYSTEM"."SYS_EXPORT_SCHEMA_01":  system/******** directory=sha dumpfile=schema_scott.dmp schemas=scott 
+Processing object type SCHEMA_EXPORT/TABLE/TABLE_DATA
+Processing object type SCHEMA_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type SCHEMA_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type SCHEMA_EXPORT/STATISTICS/MARKER
+Processing object type SCHEMA_EXPORT/USER
+Processing object type SCHEMA_EXPORT/SYSTEM_GRANT
+Processing object type SCHEMA_EXPORT/ROLE_GRANT
+Processing object type SCHEMA_EXPORT/DEFAULT_ROLE
+Processing object type SCHEMA_EXPORT/PRE_SCHEMA/PROCACT_SCHEMA
+Processing object type SCHEMA_EXPORT/TABLE/TABLE
+Processing object type SCHEMA_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+Processing object type SCHEMA_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+. . exported "SCOTT"."BONUS"                                 0 KB       0 rows
+. . exported "SCOTT"."DEPT"                              6.023 KB       4 rows
+. . exported "SCOTT"."EMP"                               8.773 KB      14 rows
+. . exported "SCOTT"."SALGRADE"                          5.953 KB       5 rows
+Master table "SYSTEM"."SYS_EXPORT_SCHEMA_01" successfully loaded/unloaded
+******************************************************************************
+Dump file set for SYSTEM.SYS_EXPORT_SCHEMA_01 is:
+  /u03/expdp_bkp/schema_scott.dmp
+Job "SYSTEM"."SYS_EXPORT_SCHEMA_01" successfully completed at Sat Oct 18 17:13:50 2025 elapsed 0 00:00:42
+
+[oracle@localhost expdp_bkp]$ 
+
+
+[oracle@localhost expdp_bkp]$ . oraenv
+ORACLE_SID = [oracle] ? prod
+The Oracle base has been set to /u01/app/oracle
+[oracle@localhost expdp_bkp]$ sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Sat Oct 18 17:15:02 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
+
+SQL> !
+[oracle@localhost expdp_bkp]$ crontab -l
+22 16 * * * /u03/rmanbackup.sh > /u03/output.log
+[oracle@localhost expdp_bkp]$ crontab -e
+crontab: installing new crontab
+[oracle@localhost expdp_bkp]$ 
+
+[oracle@localhost expdp_bkp]$ ll
+total 444
+-rw-rw-r--. 1 oracle oracle    437 Oct 18 17:23 export.log
+-rw-r--r--. 1 oracle oracle    465 Oct 18 17:23 output.log
+-rw-rw----. 1 oracle oracle 442368 Oct 18 17:13 schema_scott.dmp
+-rwxrwxr-x. 1 oracle oracle    192 Oct 18 17:12 schema_scott.sh***</pre>
+
+
+
+
+
+
+
+
+
 
 
 
