@@ -6,7 +6,7 @@ we use crontab in database to scheduled task like (backups, cleanups, monitoring
 
 A crontab entry looks like this:
 
-<pre>**** * * * * command***</pre>
+<pre> * * * * command </pre>
 Each * represents a time field:
 
 # Useful Commands
