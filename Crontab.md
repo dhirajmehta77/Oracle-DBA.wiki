@@ -11,9 +11,9 @@ Each * represents a time field:
 
 # Useful Commands
 
-crontab -e -----  Edit the crontab jobs
-crontab -l -----  List current scheduled jobs
-crontab -r -----  Remove all crontab jobs
+* crontab -e -----  Edit the crontab jobs
+* crontab -l -----  List current scheduled jobs
+* crontab -r -----  Remove all crontab jobs
 
 # Physical backup through crontab 
 
