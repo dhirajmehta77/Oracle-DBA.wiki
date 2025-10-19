@@ -1,21 +1,21 @@
 # Difinition
 
-A tablespace is a logical storage area where all the database objects are stored, and it is built on top of physical datafiles.
-> Different tablespaces are used for different purposes
+* A tablespace is a logical storage area where all the database objects are stored, and it is built on top of physical datafiles.
+* Different tablespaces are used for different purposes
 
 
 # Types
 
-> SYSTEM Tablespace → Stores core database dictionary objects.
-> SYSAUX Tablespace → Auxiliary to SYSTEM; stores additional components.
-> UNDO Tablespace → Used for undoing/rolling back transactions.
-> TEMP Tablespace → Used for temporary operations (sorting, joins, etc.).
-> USERS Tablespace → Stores user-created objects (tables, indexes, etc.).
+* SYSTEM Tablespace → Stores core database dictionary objects.
+* SYSAUX Tablespace → Auxiliary to SYSTEM; stores additional components.
+* UNDO Tablespace → Used for undoing/rolling back transactions.
+* TEMP Tablespace → Used for temporary operations (sorting, joins, etc.).
+* USERS Tablespace → Stores user-created objects (tables, indexes, etc.).
 
 
 # Tablespace Online/offline 
 
- <pre>***SQL> select ts#,name,bigfile from v$tablespace;
+ <pre>SQL> select ts#,name,bigfile from v$tablespace;
 
        TS# NAME 			  BIG
 ---------- ------------------------------ ---
@@ -134,12 +134,12 @@ UNDOTBS1		       ONLINE
 
 SQL> alter tablespace users online;
 
-Tablespace altered.***</pre>
+Tablespace altered.</pre>
 
 
 # How to create Tablespace/Datafile
 
-<pre>***SQL> create tablespace zudio datafile '/u01/app/oracle/oradata/PROD/zudio01.dbf' size 100M;
+<pre>SQL> create tablespace zudio datafile '/u01/app/oracle/oradata/PROD/zudio01.dbf' size 100M;
 	   
  create tablespace zudio datafile '/u01/app/oracle/oradata/PROD/zudio01.dbf' size 100M;
 
@@ -355,7 +355,7 @@ SQL> select file_id,file_name,tablespace_name,bytes/1024/1024 "Size in MB" from 
 
 9 rows selected.
 
-SQL>***</pre>
+SQL></pre>
 
 
 
