@@ -1,6 +1,23 @@
-# # class 1
+# Defination
 
-SQL>  create tablespace sun datafile '/u01/app/oracle/oradata/PROD/moon001.dbf' size 10M;
+* Database User Management means controlling who can access the database, what they can do inside it, and how they use it.
+It’s all about:
+* Creating users who can log in to the database.
+* Giving them the right permissions what tasks they can do.
+* Keeping the database secure by limiting access, passwords, auditing, etc.
+> Database User Management is the process of creating, managing, securing, and monitoring user accounts and their privileges within a database system.
+
+# Main Components of Database User Management
+
+* user
+* schema
+* privileges
+* role
+* profile
+
+
+
+<pre>SQL>  create tablespace sun datafile '/u01/app/oracle/oradata/PROD/moon001.dbf' size 10M;
 
 Tablespace created.
 SQL> create user dhiraj identified by oracle;
@@ -705,8 +722,8 @@ SQL> spool off
 ~                                                                                                                                                     
 ~                                                                                                                                                     
 ~                                                                                                                                                     
--- INSERT --                                                                                                                        5,16          All
+-- INSERT --                                                                                                                        5,16          All</pre>
 
-   || TAB 2 ||
+
 
 
