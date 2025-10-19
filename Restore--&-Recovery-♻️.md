@@ -1,24 +1,23 @@
 # Restore
 
-> Restore means bringing back the database files from a backup.
-> If a file is lost, corrupted, or accidentally deleted, you restore it from the backup copy.
+* Restore means bringing back the database files from a backup.
+* If a file is lost, corrupted, or accidentally deleted, you restore it from the backup copy.
 
 # Recovery
 
-> Recovery means applying redo logs or archived logs to the restored files so that the database becomes consistent and up to date.
-> This process rolls forward all the committed changes that happened after the backup.
-> Recovery moves the database from the backup state to the latest consistent state.
-> Making the database consistent & current
+* Recovery means applying redo logs or archived logs to the restored files so that the database becomes consistent and up to date.
+* This process rolls forward all the committed changes that happened after the backup.
+* Recovery moves the database from the backup state to the latest consistent state.
+* Making the database consistent & current
 
 # How to restore spfile 
 
-
-you must have backup of spfile and if you already have spfile/pfile then remove it first
+* you must have backup of spfile and if you already have spfile/pfile then remove it first
 > command 
 
 
 
-<pre>***[oracle@localhost 2025_09_11]$ cd /u01/app/oracle/product/19.0.0/dbhome_1/dbs
+<pre>[oracle@localhost 2025_09_11]$ cd /u01/app/oracle/product/19.0.0/dbhome_1/dbs
 [oracle@localhost dbs]$ ll
 total 10500
 -rw-r--r--. 1 oracle oinstall     1197 Aug  8 07:07 \
@@ -35,13 +34,13 @@ total 10500
 -rw-r-----. 1 oracle oinstall     2048 Jun 11 06:26 orapwprod
 -rw-r-----. 1 oracle oinstall 10698752 Sep 11 15:26 snapcf_prod.f
 -rw-r-----. 1 oracle oinstall     3584 Sep 11 14:48 spfileprod.ora
-[oracle@localhost dbs]$ rm spfileprod.ora ***</pre>
+[oracle@localhost dbs]$ rm spfileprod.ora</pre>
 
 
 > Restore
 
 
- <pre>***[oracle@localhost ~]$ . oraenv
+<pre>[oracle@localhost ~]$ . oraenv
 ORACLE_SID = [oracle] ? prod
 The Oracle base has been set to /u01/app/oracle
 [oracle@localhost ~]$ rman target/
@@ -77,7 +76,7 @@ channel ORA_DISK_1: SID=38 device type=DISK
 
 channel ORA_DISK_1: restoring spfile from AUTOBACKUP /u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_11/o1_mf_s_1211554188_nd551nh6_.bkp
 channel ORA_DISK_1: SPFILE restore from AUTOBACKUP complete
-Finished restore at 11-SEP-25***</pre>
+Finished restore at 11-SEP-25</pre>
 
 
 # How to restore control file 
@@ -86,8 +85,7 @@ Finished restore at 11-SEP-25***</pre>
 you must have backup of control file and if you already have control file then remove it first
 > command 
 
-
- <pre>***[oracle@localhost ~]$ cd /u01/app/oracle/oradata/PROD/
+<pre>[oracle@localhost ~]$ cd /u01/app/oracle/oradata/PROD/
 [oracle@localhost PROD]$ ll
 total 4920980
 -rw-r-----. 1 oracle oinstall   10698752 Sep 11 16:08 control01.ctl
@@ -119,14 +117,14 @@ drwxr-x---. 4 oracle oinstall       42 Sep 11 14:49 backupset
 -rw-r-----. 1 oracle oinstall 10698752 Sep 11 16:08 control02.ctl
 drwxr-x---. 2 oracle oinstall        6 Jun 11 06:25 onlinelog
 [oracle@localhost PROD]$ rm control02.ctl
-[oracle@localhost PROD]$***</pre>
+[oracle@localhost PROD]$</pre>
 
 
 
 > Restore
 
 
-<pre>***[oracle@localhost ~]$ . oraenv
+<pre>[oracle@localhost ~]$ . oraenv
 ORACLE_SID = [oracle] ? prod
 The Oracle base has been set to /u01/app/oracle
 [oracle@localhost ~]$ rman target/
@@ -249,18 +247,18 @@ RMAN> alter database open resetlogs;
 
 Statement processed
 
-RMAN>***</pre>
+RMAN></pre>
 
 
 # How to restore Data file file
 
 
-you must have backup of data file and if you already have data file then remove it first
+* you must have backup of data file and if you already have data file then remove it first
 > command 
 
 
 
-<pre>***[oracle@localhost oracle]$ cd /u01/app/oracle/oradata/PROD/
+<pre>[oracle@localhost oracle]$ cd /u01/app/oracle/oradata/PROD/
 [oracle@localhost PROD]$ ll
 total 4920980
 -rw-r-----. 1 oracle oinstall   10698752 Sep 11 17:50 control01.ctl
@@ -280,13 +278,13 @@ total 4920980
 -rw-r-----. 1 oracle oinstall    5251072 Sep 11 17:49 users01.dbf
 -rw-r-----. 1 oracle oinstall  209723392 Sep 11 17:49 zudio01.dbf
 -rw-r-----. 1 oracle oinstall   20979712 Sep 11 17:49 zudio02.dbf
-[oracle@localhost PROD]$ rm -fr *.dbf***</pre>
+[oracle@localhost PROD]$ rm -fr *.dbf</pre>
 
 
 
 > Restore
 
-<pre>***RMAN> shutdown immediate
+<pre>RMAN> shutdown immediate
 
 database closed
 database dismounted
@@ -344,7 +342,7 @@ Finished recover at 11-SEP-25
 
 RMAN> alter database open;
 
-Statement processed***</pre>
+Statement processed</pre>
 
 
 
@@ -359,13 +357,13 @@ Statement processed***</pre>
 
 
 > server - 1
->> first of all we take backup database plus archivelog
->> copy autobackup and backupset in shared folder
->> scp password file
+* first of all we take backup database plus archivelog
+* copy autobackup and backupset in shared folder
+* scp password file
 
 > TAB - 1
 
-<pre>***[oracle@localhost ~]$ . oraenv
+<pre>[oracle@localhost ~]$ . oraenv
 ORACLE_SID = [oracle] ? prod
 The Oracle base has been set to /u01/app/oracle
 [oracle@localhost ~]$ sqlplus / as sysdba
@@ -449,13 +447,13 @@ Finished backup at 22-SEP-25
 
 Starting Control File and SPFILE Autobackup at 22-SEP-25
 piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_22/o1_mf_s_1212510953_nf2cdkf3_.bkp comment=NONE
-Finished Control File and SPFILE Autobackup at 22-SEP-25***</pre>
+Finished Control File and SPFILE Autobackup at 22-SEP-25</pre>
 
 RMAN> 
 
 > TAB - 2
 
-<pre>***[oracle@localhost ~]$ su root
+<pre>[oracle@localhost ~]$ su root
 Password: 
 [root@localhost oracle]# cd /u01/app/oracle/fast_recovery_area/PROD
 [root@localhost PROD]# ll
@@ -484,14 +482,14 @@ tmpfs                365M   28K  365M   1% /run/user/1000
 total 2987996
 drwxrwx---. 1 root vboxsf          0 Sep 22 16:39 autobackup
 drwxrwx---. 1 root vboxsf          0 Sep 22 16:40 backupset
--rwxrwx---. 1 root vboxsf 3059705302 Jun  8 22:39 LINUX.X64_193000_db_home.zip***</pre>
+-rwxrwx---. 1 root vboxsf 3059705302 Jun  8 22:39 LINUX.X64_193000_db_home.zip</pre>
 
 > Server - 2 
 
 
 > TAB -  1 
 
-<pre>***[oracle@localhost ~]$ su root
+<pre>[oracle@localhost ~]$ su root
 Password: 
 [root@localhost oracle]# df -h
 Filesystem           Size  Used Avail Use% Mounted on
@@ -612,10 +610,10 @@ using channel ORA_DISK_1
 
 channel ORA_DISK_1: restoring spfile from AUTOBACKUP /u03/autobackup/2025_09_22/o1_mf_s_1212510953_nf2cdkf3_.bkp
 channel ORA_DISK_1: SPFILE restore from AUTOBACKUP complete
-Finished restore at 22-SEP-25***</pre>
+Finished restore at 22-SEP-25</pre>
 
 
-<pre>***RMAN> shutdown immediate
+<pre>RMAN> shutdown immediate
 
 Oracle instance shut down
 
@@ -799,13 +797,13 @@ MEMBER
 /u01/app/oracle/oradata/PROD/redo01.log
 
 
-SQL>***</pre>
+SQL></pre>
 
 
 > TAB - 2 
 
 
-<pre>***[oracle@localhost /]$ . oraenv
+<pre>[oracle@localhost /]$ . oraenv
 ORACLE_SID = [oracle] ? prod
 The Oracle base has been set to /u01/app/oracle
 [oracle@localhost /]$ sqlplus / as sysdba
@@ -869,7 +867,7 @@ prod.__unified_pga_pool_size=0
 *.processes=300
 *.remote_login_passwordfile='EXCLUSIVE'
 *.undo_tablespace='UNDOTBS1'
-[oracle@localhost dbs]$ mkdir -p /u01/app/oracle/admin/prod/adump /u01/app/oracle/oradata/PROD /u01/app/oracle/fast_recovery_area/PROD***</pre>
+[oracle@localhost dbs]$ mkdir -p /u01/app/oracle/admin/prod/adump /u01/app/oracle/oradata/PROD /u01/app/oracle/fast_recovery_area/PROD</pre>
 
 
 
@@ -882,7 +880,7 @@ prod.__unified_pga_pool_size=0
 
 # How to create clone database 
 
-> A clone database = a safe copy of production, mainly used for testing, learning, reporting, patching, or migration — without risking the original database
+* A clone database = a safe copy of production, mainly used for testing, learning, reporting, patching, or migration — without risking the original database
 
 > server - 1
 1. configure listener
@@ -890,7 +888,7 @@ prod.__unified_pga_pool_size=0
 3. scp password file to sever -2 
 
 
-<pre>***[oracle@localhost ~]$ . oraenv
+<pre>[oracle@localhost ~]$ . oraenv
 ORACLE_SID = [oracle] ? prod
 The Oracle base has been set to /u01/app/oracle
 [oracle@localhost ~]$ sqlplus / as sysdba
@@ -1059,11 +1057,12 @@ Are you sure you want to continue connecting (yes/no)? yes
 Warning: Permanently added '10.165.26.57' (ECDSA) to the list of known hosts.
 oracle@10.165.26.57's password: 
 orapwprod                                                                                                           100% 2048     2.0MB/s   00:00    
-[oracle@localhost dbs]$***</pre>
+[oracle@localhost dbs]$</pre>
 
 
 
-> > server - 2
+> server - 2
+
 1. install linux 7.9
 2. install 19c oracle ( set prerequisite )
 3. vi /etc/oratab (add clone db name )
@@ -1076,7 +1075,7 @@ orapwprod                                                                       
 10. connect auxiliary sys/oracle
 11.run the script 
 
-<pre>***[oracle@localhost dbs]$ vi /etc/oratab
+<pre>[oracle@localhost dbs]$ vi /etc/oratab
 [oracle@localhost dbs]$ . oraenv
 ORACLE_SID = [oracle] ? prodx
 The Oracle base has been set to /u01/app/oracle
@@ -1187,6 +1186,6 @@ RMAN> RUN {
     SET CONTROL_FILES='/u01/app/oracle/oradata/PRODX/control01.ctl','/u01/app/oracle/fast_recovery_area/PRODX/control02.ctl'
     SET DB_NAME ='prodx'
   NOFILENAMECHECK;
-}
+}</pre>
 
 
