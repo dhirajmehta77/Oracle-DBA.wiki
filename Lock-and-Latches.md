@@ -1,6 +1,6 @@
 # Types of locks and how they occurs 🔒
 
-<pre>***SQL> create user dto_1 identified by sha;
+<pre>SQL> create user dto_1 identified by sha;
 
 User created.
 
@@ -60,7 +60,7 @@ SQL> alter table emp modify ename varchar2(30);
 alter table emp modify ename varchar2(30)
             *
 ERROR at line 1:
-ORA-00054: resource busy and acquire with NOWAIT specified or timeout expired***</pre>
+ORA-00054: resource busy and acquire with NOWAIT specified or timeout expired</pre>
 
 
 
@@ -68,7 +68,7 @@ ORA-00054: resource busy and acquire with NOWAIT specified or timeout expired***
 >  TAB 2 
 
 
-<pre>***SQL> show user 
+<pre>SQL> show user 
 USER is "DTO_1"
 SQL> set lin 200 pages 200
 SQL> select * from scott.emp
@@ -121,14 +121,14 @@ SQL> commit
   2  ;
 
 Commit complete. 
-SQL>***</pre>
+SQL></pre>
 
 
 
 > TAB 3
 
 
- <pre>***[oracle@vbox ~]$ . oraenv
+<pre>[oracle@vbox ~]$ . oraenv
 ORACLE_SID = [oracle] ? prod
 The Oracle base has been set to /u01/app/oracle
 [oracle@vbox ~]$ sqlplus dto_2/sha
@@ -198,9 +198,9 @@ SQL> commit
 
 Commit complete.
 
-SQL>***</pre>
+SQL></pre>
 
 
 # LATCH 🛡️
 
-it as a very short-term lock that exists only for the duration of a small operation—measured in microseconds or milliseconds—just enough to ensure safe, consistent access to a memory area.
+* it as a very short-term lock that exists only for the duration of a small operation—measured in microseconds or milliseconds—just enough to ensure safe, consistent access to a memory area.
