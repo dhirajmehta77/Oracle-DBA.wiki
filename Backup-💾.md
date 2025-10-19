@@ -1,6 +1,6 @@
 # Backup 
 
-> A backup is simply a copy of the database files (spfile, datafiles, control files, redo logs, etc.) taken at a certain point in time.
+* A backup is simply a copy of the database files (spfile, datafiles, control files, redo logs, etc.) taken at a certain point in time.
 > Reason:-
 To protect against data loss ( hardware failure, virus attack, human error )
 Disaster recovery ( servr crash )
@@ -11,30 +11,33 @@ Business continuty
 
 1. Physical Backup
 
-> Involves copying actual database files ( spfile, control file, datafile )
-> it is taken block by block
+* Involves copying actual database files ( spfile, control file, datafile )
+* it is taken block by block
 
 2. logical backup
 
-> Involves extracting logical objects ( full, sql statement, tablespace, schemas, tables, SCN, row, network_link, timestamp, department ) instead of copying files.
+* Involves extracting logical objects ( full, sql statement, tablespace, schemas, tables, SCN, row, network_link, timestamp, department ) instead of copying files.
 
 
 1. Cold Backup
 
-> Backup taken when the database is shut down (not open for users).
-> It is a consistent backup because no transactions are happening.
-> we have to put the database in no archive log mode 
+* Backup taken when the database is shut down (not open for users).
+* It is a consistent backup because no transactions are happening.
+* we have to put the database in no archive log mode 
 
 2. Hot backup
 
-> Backup taken while the database is running and available for users.
-> it is a inconsistant backup , but can be made consistent using redo/archived logs.
+* Backup taken while the database is running and available for users.
+* it is a inconsistant backup , but can be made consistent using redo/archived logs.
 
-> >  Incremental backup
+***
+ Incremental backup
 
 > An incremental backup only backs up the data that has changed since the last backup ( blocks/tables )
 > Level 0 Backup → Complete backup (baseline).
 > Level 1 Backup → Only changed blocks after last backup.
+***
+
 
 > >  Differential Backup
 
