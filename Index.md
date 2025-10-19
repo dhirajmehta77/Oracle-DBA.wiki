@@ -7,15 +7,15 @@ if is not available then the performance of the querrie will be slow coz it will
 
 # types of index 
 
-> B-tree Index (default index)
-is is the common index that store the data into balanced tree structured(B-tree) and it is best for range searching and exact match querrie
+## B-tree Index (default index)
+it is the common index that store the data into balanced tree structured(B-tree) and it is best for range searching and exact match querrie
 
 > command
 
 <pre>create index emp_index on employees(employee_id);</pre>
 
 
-> Bitmap index 
+##  Bitmap index 
 it use for coloumns with low cardinality(low distinct values) and it store data in the form of bits(1/0).
 ex- gender,status,department_falg etc
 
