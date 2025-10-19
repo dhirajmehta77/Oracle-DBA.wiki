@@ -19,39 +19,36 @@ Business continuty
 * Involves extracting logical objects ( full, sql statement, tablespace, schemas, tables, SCN, row, network_link, timestamp, department ) instead of copying files.
 
 
-1. Cold Backup
+>  Cold Backup
 
 * Backup taken when the database is shut down (not open for users).
 * It is a consistent backup because no transactions are happening.
 * we have to put the database in no archive log mode 
 
-2. Hot backup
+>  Hot backup
 
 * Backup taken while the database is running and available for users.
 * it is a inconsistant backup , but can be made consistent using redo/archived logs.
 
-***
- Incremental backup
+> Incremental backup
 
-> An incremental backup only backs up the data that has changed since the last backup ( blocks/tables )
-> Level 0 Backup → Complete backup (baseline).
-> Level 1 Backup → Only changed blocks after last backup.
-***
+* An incremental backup only backs up the data that has changed since the last backup ( blocks/tables )
+* Level 0 Backup → Complete backup (baseline).
+* Level 1 Backup → Only changed blocks after last backup.
 
+>  Differential Backup
 
-> >  Differential Backup
+* Differential Backup→ Changes since the last Level 0 or Level 1.
+* Cumulative Backup → All changes since the last Level 0.
 
-> Differential Backup→ Changes since the last Level 0 or Level 1.
-> Cumulative Backup → All changes since the last Level 0.
+>  RMAN  (Recovery Manager)
 
-> >  RMAN  (Recovery Manager)
-
-> RMAN is an Oracle tool used for backup, restore, and recovery of the Oracle Database.
-> we take physical backup from RMAN
-> it is a hot backup
-> it takes backup block by block
-> database must be in the archive 
-> we take backup of 
+* RMAN is an Oracle tool used for backup, restore, and recovery of the Oracle Database.
+* we take physical backup from RMAN
+* it is a hot backup
+* it takes backup block by block
+* database must be in the archive 
+* we take backup of 
 spfile
 control file 
 datafile
@@ -66,7 +63,7 @@ level 1
 # how to take backup  ( Using RMAN tool )
 
 
->>  first of all we check the database is it in archive mode 
+* first of all we check the database is it in archive mode 
 >  command
 
 
@@ -80,11 +77,11 @@ Next log sequence to archive   69
 Current log sequence	       69</pre>
 
 
-> > If the database is in no archive mode then follow the step given below 
+> If the database is in no archive mode then follow the step given below 
 
-> shut down the daatabase
-> startup in mount mode 
-> command 
+* shut down the daatabase
+* startup in mount mode 
+* command 
 
 
 
