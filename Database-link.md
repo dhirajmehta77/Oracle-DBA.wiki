@@ -1,6 +1,6 @@
 # Definition
 
-> Database link is like a pointer/connection between two databases  
+* Database link is like a pointer/connection between two databases  
 
 # Types
 
@@ -13,12 +13,12 @@
 
         |||| SOURCE SIDE |||||
 
-> listener
+* listener
 
-> it contain table
+* it contain table
 
 
-<pre>***SQL> !netmgr
+<pre>SQL> !netmgr
 
 SQL> !lsnrctl start
 
@@ -78,16 +78,16 @@ SALGRADE
 TABLE
 
 
-SQL>***</pre>
+SQL></pre>
 
 
 
              |||| TARGET SIDE |||||
 
-> tnsnames/connection sting
+* tnsnames/connection sting
 
 
-<pre>***SQL> !netmgr
+<pre>SQL> !netmgr
 
 SQL> !netmgr
 
@@ -112,9 +112,10 @@ SYSDATE
 
 19-AUG-25
 
-SQL> select sysdate from dual@dblink;***</pre>
+SQL> select sysdate from dual@dblink;</pre>
 
 
 > if there is a checking in a security then stop the firewall otherwise ping will not shown and also disable the firewall permanantly for this run the command given below
->> systemctl stop firewalld >> systemctl disable firewalld
+* systemctl stop firewalld
+* systemctl disable firewalld
 
