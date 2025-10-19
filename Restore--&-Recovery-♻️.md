@@ -347,12 +347,6 @@ Statement processed</pre>
 
 
 
-
-
-
-
-
-
 # How to restore database from one server to another server
 
 
@@ -449,7 +443,6 @@ Starting Control File and SPFILE Autobackup at 22-SEP-25
 piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_22/o1_mf_s_1212510953_nf2cdkf3_.bkp comment=NONE
 Finished Control File and SPFILE Autobackup at 22-SEP-25</pre>
 
-RMAN> 
 
 > TAB - 2
 
