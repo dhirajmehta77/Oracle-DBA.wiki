@@ -149,7 +149,7 @@ Current log sequence	       69</pre>
 
 
 
-> BACKUP DATABASE 
+## BACKUP DATABASE 
 
 
 <pre>[oracle@localhost ~]$ . oraenv
@@ -209,7 +209,9 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25</pre>
 
 
 
-> Physical backup location
+
+***
+ Physical backup location
 
 
 <pre>[oracle@localhost ~]$ cd /u01/app/oracle/fast_recovery_area/PROD
@@ -246,10 +248,12 @@ drwxr-x---. 2 oracle oinstall 58 Sep 11 14:49 2025_09_11
 [oracle@localhost 2025_09_11]$ ll
 total 1293424
 -rw-r-----. 1 oracle oinstall 1324466176 Sep 11 14:49 o1_mf_nnndf_TAG20250911T144922_nd550tw1_.bkp</pre>
+***
 
 
 
-> Backup spfile 
+
+##  Backup spfile 
 
 
 <pre>RMAN> backup spfile;
@@ -272,7 +276,7 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25</pre>
 
 
 
-> Backup control file
+##  Backup control file
 
 
 
@@ -295,7 +299,7 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25</pre>
 
 
 
-> specific datafile 
+##  specific datafile 
 
 
 
@@ -317,7 +321,7 @@ piece handle=/u01/app/oracle/fast_recovery_area/PROD/autobackup/2025_09_11/o1_mf
 Finished Control File and SPFILE Autobackup at 11-SEP-25</pre>
 
 
-> datafile by file id 
+##  datafile by file id 
 
 
 <pre>RMAN> backup datafile 8;
@@ -339,7 +343,7 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25</pre>
 
 
 
-> Backup database plus archive log
+##  Backup database plus archive log
 
 
 
@@ -449,7 +453,7 @@ channel ORA_DISK_1: starting piece 1 at 11-SEP-25</pre>
 
 
 
-> specific sequence number 
+##  specific sequence number 
 
 
 
@@ -472,7 +476,7 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25</pre>
 
 
 
-> Backup incremental level 0 database
+##  Backup incremental level 0 database
 
 
 <pre>RMAN> backup incremental level 0 database;
@@ -509,19 +513,19 @@ Finished Control File and SPFILE Autobackup at 11-SEP-25</pre>
 
 1. expdp (Export Data Pump)
 
-Used to export (take out) data from an Oracle database.
+* Used to export (take out) data from an Oracle database.
 The exported data is stored in a dump file (.dmp) and details in a log file (.log).
 Commonly used for logical backups or moving data to another database.
 
 2. impdp (Import Data Pump)
 
-Used to import (bring in) data into the Oracle database.
+* Used to import (bring in) data into the Oracle database.
 Reads from the dump file created by expdp and loads it into the database.
 
 
 
 
-> full backup
+##  full backup
 
 
 > TAB - 1
@@ -554,14 +558,14 @@ Directory created.
 
 SQL> grant read,write on directory sha to system;
 
-Grant succeeded.
+Grant succeeded.</pre>
 
 
 
 > TAB - 2
 
 
-<pre>***[oracle@localhost ~]$ su - root
+<pre>[oracle@localhost ~]$ su - root
 Password: 
 Last login: Wed Sep 17 15:31:03 IST 2025 on pts/2
 [root@localhost ~]# mkdir -p /u02/expdp_bkp
