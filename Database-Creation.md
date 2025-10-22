@@ -20,3 +20,25 @@ Database can be created into two types
 #  Manual Database Creation Method 
 
 
+
+
+
+
+# DBCA Database creation
+
+<img width="1366" height="691" alt="1" src="https://github.com/user-attachments/assets/2b3889fc-d913-474b-ad02-6eebca76f983" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
