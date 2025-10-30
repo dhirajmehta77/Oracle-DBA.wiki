@@ -167,10 +167,10 @@ drwxrwx---.  3 oracle oracle       24 Oct 18 16:22 backupset
 -rw-r-----.  1 oracle oracle 10600448 Oct 30 12:12 control02.ctl
 drwxr-x---.  2 oracle oracle       33 Sep 20 09:25 controlfile
 drwxrwx---.  2 oracle oracle       60 Oct 30 12:11 flashback
-drwxr-x---.  2 oracle oracle       93 Sep 20 09:25 onlinelog<pre/>
+drwxr-x---.  2 oracle oracle       93 Sep 20 09:25 onlinelog
 
 
-<pre>SQL> conn scott/oracle
+SQL> conn scott/oracle
 Connected.
 SQL> set lin 200 pages 200
 SQL> select * from tab;
