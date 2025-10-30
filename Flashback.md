@@ -243,7 +243,8 @@ SQL> select * from t1;
 	 2 B		    2000
 	 3 C		    3000
 	 4 D		    4000
-	 5 E		    5000<pre/>
+	 5 E		    5000
+SQL><pre/>
 
 
 # How to restore data through databse level flashback
