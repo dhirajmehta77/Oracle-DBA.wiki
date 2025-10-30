@@ -326,9 +326,8 @@ SQL> select count(*) from dba_users;
 
   COUNT(*)
 ----------
-	42<pre/>
-> we lost user intel that i have created after creating the restore point
-
+	42
+> we lost user intel that i have created after creating the restore point</pre>
 
 
 # How to restore data through transaction level flashback
@@ -462,7 +461,7 @@ SQL>  select * from emp_30_oct_25_1_35;
       7902 FORD       ANALYST	      7566 03-DEC-81	   3000 		   20
       7934 MILLER     CLERK	      7782 23-JAN-82	   1300 		   10
 
-14 rows selected.<pre/>
+14 rows selected.</pre>
 
 
 
