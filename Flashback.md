@@ -167,12 +167,10 @@ drwxrwx---.  3 oracle oracle       24 Oct 18 16:22 backupset
 -rw-r-----.  1 oracle oracle 10600448 Oct 30 12:12 control02.ctl
 drwxr-x---.  2 oracle oracle       33 Sep 20 09:25 controlfile
 drwxrwx---.  2 oracle oracle       60 Oct 30 12:11 flashback
-drwxr-x---.  2 oracle oracle       93 Sep 20 09:25 onlinelog
-<pre/>
+drwxr-x---.  2 oracle oracle       93 Sep 20 09:25 onlinelog<pre/>
 
 
-<pre>
-SQL> conn scott/oracle
+<pre>SQL> conn scott/oracle
 Connected.
 SQL> set lin 200 pages 200
 SQL> select * from tab;
@@ -245,8 +243,7 @@ SQL> select * from t1;
 	 2 B		    2000
 	 3 C		    3000
 	 4 D		    4000
-	 5 E		    5000
-<pre/>
+	 5 E		    5000<pre/>
 
 
 
@@ -256,8 +253,7 @@ SQL> select * from t1;
 * first off all check the current SCN 
 * then create a restore point 
 
-<pre>
-SQL> show user
+<pre>SQL> show user
 USER is "SCOTT"
 SQL> conn / as sysdba
 Connected.
@@ -345,15 +341,13 @@ SQL> select count(*) from dba_users;
   COUNT(*)
 ----------
 	42
-> we lost user intel that i have created after creating the restore point 
-<pre/>
+> we lost user intel that i have created after creating the restore point<pre/>
 
 
 
 # How to restore data through transaction level flashback
 
-<pre>
-SQL> conn scott/oracle
+<pre>SQL> conn scott/oracle
 Connected.
 SQL> select * from emp;
 
@@ -482,8 +476,7 @@ SQL>  select * from emp_30_oct_25_1_35;
       7902 FORD       ANALYST	      7566 03-DEC-81	   3000 		   20
       7934 MILLER     CLERK	      7782 23-JAN-82	   1300 		   10
 
-14 rows selected.
-<pre/>
+14 rows selected.<pre/>
 
 
 
