@@ -246,8 +246,6 @@ SQL> select * from t1;
 	 5 E		    5000<pre/>
 
 
-
-
 # How to restore data through databse level flashback
 
 * first off all check the current SCN 
@@ -299,8 +297,6 @@ Redo Buffers		    7876608 bytes
 Database mounted.
 
 
-
-
 SQL> desc v$restore_point;
  Name														   Null?    Type
  ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
@@ -325,9 +321,6 @@ NAME			    SCN
 THU_8928449		8928490
 
 
-
-
-
 SQL> flashback database to restore point THU_8928449;
 
 Flashback complete.
@@ -340,8 +333,8 @@ SQL> select count(*) from dba_users;
 
   COUNT(*)
 ----------
-	42
-> we lost user intel that i have created after creating the restore point<pre/>
+	42<pre/>
+> we lost user intel that i have created after creating the restore point
 
 
 
