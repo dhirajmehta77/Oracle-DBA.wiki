@@ -214,22 +214,14 @@ select * from t1
 ERROR at line 1:
 ORA-00942: table or view does not exist
 
-
 SQL> desc t1;
 ERROR:
 ORA-04043: object t1 does not exist
-
-
-
-
 
 SQL> show recyclebin;
 ORIGINAL NAME	 RECYCLEBIN NAME		OBJECT TYPE  DROP TIME
 ---------------- ------------------------------ ------------ -------------------
 T1		 BIN$Qludn6ajEv/gZQAAAAAAAQ==$0 TABLE	     2025-10-30:12:16:59
-
-
-
 
 SQL> flashback table"BIN$Qludn6ajEv/gZQAAAAAAAQ==$0" to before drop;
 
@@ -244,7 +236,7 @@ SQL> select * from t1;
 	 3 C		    3000
 	 4 D		    4000
 	 5 E		    5000
-SQL><pre/>
+SQL></pre>
 
 
 # How to restore data through databse level flashback
