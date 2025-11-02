@@ -137,23 +137,21 @@ When we shutdown the database, Oracle stops the instance, which includes:
 
 
 # Comparision
-
-<pre>
-Mode | Allows New Sessions? | Running Transactions | Safety | Speed | Uses
--- | -- | -- | -- | -- | --
-Normal | ❌ No | Users must logout | ⭐ Very Safe | 🐢 Slowest | Planned shutdown
-Transactional | ❌ No | Allowed to finish | ⭐ Safe | 🐌 Slow | When not interrupting work
-Immediate | ❌ No | Rolled back | ⭐ Safe | ⚡ Fast | Daily / routine
-Abort | ❌ No | Terminated | ⚠ Not Safe | 🚀 Fastest | Emergency only</pre>
+| Shutdown Mode | Allows New Sessions? | Running Transactions | Safety | Speed | Use Case |
+|---|---|---|---|---|---|
+| **Normal** | No | Users must disconnect manually | Very Safe | Slowest | Planned shutdowns when users are aware |
+| **Transactional** | No | Allowed to complete | Safe | Slow | When you don't want to interrupt active work |
+| **Immediate** | No | Rolled back automatically | Safe | Fast | Most commonly used for daily operations |
+| **Abort** | No | Terminated immediately | Not Safe | Fastest | Emergency situations (DB hang / freeze) |
 
 
 # Shutdown Workflow Text Diagram 
-
+<pre>
               ┌───────────────────────────┐
-              │   User Gives Shutdown Cmd  │
+              │   User Gives Shutdown Cmd │
               └─────────────┬─────────────┘
                             │
-            ┌───────────────┼────────────────┬─────────────────────┬───────────────────┐
+            ┌───────────────┼────────────────┬─────────────────────┬
             │               │                │                     │
             ▼               ▼                ▼                     ▼
    SHUTDOWN NORMAL   SHUTDOWN TRANSACTIONAL   SHUTDOWN IMMEDIATE   SHUTDOWN ABORT
@@ -188,5 +186,4 @@ Wait for Users to    Allow Active Tx →     Rollback Active Tx   Kill All Sessi
                    │                │                    │
                    ▼                ▼                    ▼
        ✅ Clean Shutdown State   ✅ Clean Shutdown State   ⚠ Crash Recovery Needed on Next Startup
-
-
+</pre>
