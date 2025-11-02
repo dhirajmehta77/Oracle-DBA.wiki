@@ -28,7 +28,7 @@ When we shutdown the database, Oracle stops the instance, which includes:
 * Oracle waits until all currently connected users disconnect themselves.
 * Only after the last user disconnects, Oracle shuts down the database.
 
-###  Process Flow
+>   Process Flow
 
 * Stop accepting new sessions
 * Wait for all users to log out manually
@@ -37,7 +37,7 @@ When we shutdown the database, Oracle stops the instance, which includes:
 * Stop background processes
 * Release SGA memory
 
-###  Advantage
+>   Advantage
 
 * Very clean shutdown
 * No rollback required
