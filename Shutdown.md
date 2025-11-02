@@ -49,6 +49,10 @@ When we shutdown the database, Oracle stops the instance, which includes:
 
 >  Command
 
+<pre>SQL> SHUTDOWN NORMAL;</pre>
+
+
+
 
 ## 2. SHUTDOWN TRANSACTIONAL
 
@@ -75,6 +79,7 @@ When we shutdown the database, Oracle stops the instance, which includes:
 * If a transaction is long, shutdown waits → can be slow.
 
 >  Command
+<pre>SQL> SHUTDOWN TRANSACTIONAL;</pre>
 
 
 
@@ -105,7 +110,7 @@ When we shutdown the database, Oracle stops the instance, which includes:
 * Active users lose unsaved work (their uncommitted work gets rolled back).
 
 >  Command
-
+<pre>SQL>SHUTDOWN IMMEDIATE;</pre>
 
 
 ## 4. SHUTDOWN ABORT (Emergency Use Only)
@@ -134,9 +139,9 @@ When we shutdown the database, Oracle stops the instance, which includes:
 * May take more time when starting again
 
 >  Command
+<pre>SQL>SHUTDOWN ABORT;</pre>
 
-
-# Comparision
+# Comparison 
 | Shutdown Mode | Allows New Sessions? | Running Transactions | Safety | Speed | Use Case |
 |---|---|---|---|---|---|
 | **Normal** | No | Users must disconnect manually | Very Safe | Slowest | Planned shutdowns when users are aware |
