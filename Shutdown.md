@@ -43,11 +43,11 @@ When we shutdown the database, Oracle stops the instance, which includes:
 * No rollback required
 * No crash recovery on startup
 
-###  Disadvantages
+>   Disadvantages
 
 * Takes very long time if users forget to logout.
 
-### Command
+>  Command
 
 
 ## 2. SHUTDOWN TRANSACTIONAL
@@ -56,7 +56,7 @@ When we shutdown the database, Oracle stops the instance, which includes:
 * Current active transactions are allowed to complete.
 * After transactions complete, Oracle disconnects users automatically and shuts down.
 
-### Process Flow
+>  Process Flow
 
 * Stop new sessions
 * Allow ongoing transactions to finish
@@ -65,16 +65,16 @@ When we shutdown the database, Oracle stops the instance, which includes:
 * Close files and memory cleaned
 
 
-### Advantages
+> Advantages
 
 * No unfinished transactions
 * Data remains consistent
 
-### Disadvantages
+>  Disadvantages
 
 * If a transaction is long, shutdown waits → can be slow.
 
-### Command
+>  Command
 
 
 
@@ -85,7 +85,7 @@ When we shutdown the database, Oracle stops the instance, which includes:
 * Active transactions are rolled back (instead of being allowed to finish).
 * Users are disconnected immediately.
 
-### Process Flow
+>  Process Flow
 
 * Stop new connections
 * Rollback uncommitted transactions
@@ -94,17 +94,17 @@ When we shutdown the database, Oracle stops the instance, which includes:
 * Shutdown background processes
 * Release SGA memory
 
-### Advantages
+>  Advantages
 
 * Safe + Fast
 * No crash recovery required on startup
 * Most commonly used by DBAs
 
-### Disadvantages
+>  Disadvantages
 
 * Active users lose unsaved work (their uncommitted work gets rolled back).
 
-### Command
+>  Command
 
 
 
@@ -116,44 +116,77 @@ When we shutdown the database, Oracle stops the instance, which includes:
 * Oracle immediately terminates background processes.
 
 
-### Process Flow
+>  Process Flow
 
 * Kill all sessions immediately
 * Stop background processes
 * SGA memory is released abruptly
 * No checkpoint performed → Database closes abnormally
 
-### Advantages
+>  Advantages
 
 * Fastest shutdown
 
-### Disadvantages
+>  Disadvantages
 
 * Unsafe method
 * Database needs Crash Recovery at next startup
 * May take more time when starting again
 
-### Command
+>  Command
 
 
 # Comparision
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
+<pre>
 Mode | Allows New Sessions? | Running Transactions | Safety | Speed | Uses
 -- | -- | -- | -- | -- | --
 Normal | ❌ No | Users must logout | ⭐ Very Safe | 🐢 Slowest | Planned shutdown
 Transactional | ❌ No | Allowed to finish | ⭐ Safe | 🐌 Slow | When not interrupting work
 Immediate | ❌ No | Rolled back | ⭐ Safe | ⚡ Fast | Daily / routine
-Abort | ❌ No | Terminated | ⚠ Not Safe | 🚀 Fastest | Emergency only
-
-</body></html><!--EndFragment-->
-</body>
-</html>
+Abort | ❌ No | Terminated | ⚠ Not Safe | 🚀 Fastest | Emergency only</pre>
 
 
+# Shutdown Workflow Text Diagram 
 
-
+              ┌───────────────────────────┐
+              │   User Gives Shutdown Cmd  │
+              └─────────────┬─────────────┘
+                            │
+            ┌───────────────┼────────────────┬─────────────────────┬───────────────────┐
+            │               │                │                     │
+            ▼               ▼                ▼                     ▼
+   SHUTDOWN NORMAL   SHUTDOWN TRANSACTIONAL   SHUTDOWN IMMEDIATE   SHUTDOWN ABORT
+            │               │                │                     │
+            │               │                │                     │
+            │               │                │                     │
+            ▼               ▼                ▼                     ▼
+  Stop New Sessions   Stop New Sessions   Stop New Sessions   Stop New Sessions
+            │               │                │                     │
+            │               │                │                     │
+            ▼               ▼                ▼                     ▼
+Wait for Users to    Allow Active Tx →     Rollback Active Tx   Kill All Sessions
+ Logout Themselves    Complete Normally      (Undo Changes)         Immediately
+            │               │                │                     │
+            │               │                │                     │
+            ▼               ▼                ▼                     ▼
+  Users Disconnect   Users Auto Disconnect   Users Auto Disconnect  No Disconnect Grace
+            │               │                │                     │
+            └──────┬────────┴───────┬────────┴───────────┬─────────┘
+                   │                │                    │
+                   ▼                ▼                    ▼
+           Perform Checkpoint   Perform Checkpoint   ❌ No Checkpoint
+                   │                │                    │
+                   ▼                ▼                    ▼
+        Close Datafiles & DB   Close Datafiles & DB   DB Closed Abruptly
+                   │                │                    │
+                   ▼                ▼                    ▼
+         Stop Background Procs  Stop Background Procs  Stop Background Procs
+                   │                │                    │
+                   ▼                ▼                    ▼
+            Release SGA Memory  Release SGA Memory  Release SGA Memory Abruptly
+                   │                │                    │
+                   ▼                ▼                    ▼
+       ✅ Clean Shutdown State   ✅ Clean Shutdown State   ⚠ Crash Recovery Needed on Next Startup
 
 
