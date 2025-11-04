@@ -81,7 +81,7 @@ total 8
 -rwxrwxr-x. 1 oracle oinstall 276 Nov  3 20:14 Sheet.csv</pre>
 
 > step - 5 
-> now start the machine and go to os prompt and run that control file
+* now start the machine and go to os prompt and run that control file
 
 <pre>[oracle@localhost sqlloadr]$ . oraenv
 ORACLE_SID = [oracle] ? prod
