@@ -2,13 +2,13 @@
 
 * SQL Loader is an import tool in Oracle that is used to load data from external files (like CSV, TXT, Excel converted to CSV) into Oracle database tables.
 
-# function of SQL Loader
+# Function of SQL Loader
 
 * Reads data from a file
 * Uses control file rules to understand the data format
 * Inserts the data into a table (in bulk and very fast)
 
-# why it is important
+# Why it is important
 
 * Bulk data loading 
 >  It is one of the fastest ways to insert millions of rows
@@ -20,7 +20,7 @@
 > Incorrect records go to a reject file for review
 
 
-# control file command 
+# Control file command 
 <pre>load data
 infile'/u02/sqlloadr/Sheet.csv'
 insert
@@ -33,7 +33,7 @@ fields terminated by ','
 
 * first of all we have to create a table and the column of the table should be in the same like external file record's data formate like (roll, name, course, loc)
 * if we won't give the same data type then data will me mismatched and oracle initiate a bad file and stored all mismatched data there.
-* if we import data with condition and data get mismatched then that mismatched data stored in discard file it is automatically created by oracle.
+* if we import data with condition and the data get mismatched then that mismatched data stored in discard file.it is automatically created by oracle.
 
 
 
@@ -49,7 +49,7 @@ ABRT has detected 1 problem(s). For more info run: abrt-cli list --since 1760783
 > step - 2 
 * login with root and check shared folder where you that external file  
 
-[oracle@localhost u02]$ su root
+<pre>[oracle@localhost u02]$ su root
 Password: 
 [root@localhost u02]# cd /media/sf_software/
 [root@localhost sf_software]# ll
@@ -57,7 +57,7 @@ total 2987997
 drwxrwx---. 1 root vboxsf          0 Sep 22 16:39 autobackup
 drwxrwx---. 1 root vboxsf          0 Sep 22 16:40 backupset
 -rwxrwx---. 1 root vboxsf 3059705302 Jun  8 22:39 LINUX.X64_193000_db_home.zip
--rwxrwx---. 1 root vboxsf        276 Nov  3 20:05 Sheet.csv
+-rwxrwx---. 1 root vboxsf        276 Nov  3 20:05 Sheet.csv</pre>
 
 > step - 3 
 * copy that file in sqlloadr directory then give ownership and permission 
